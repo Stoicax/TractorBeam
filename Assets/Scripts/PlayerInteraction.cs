@@ -1,10 +1,38 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Sirenix;
+using Sirenix.Serialization;
+using Sirenix.OdinInspector;
 
 public class PlayerInteraction : MonoBehaviour
 {
+    [OdinSerialize,ShowInInspector] private IInteractable currentIInteractableObject;
+    [OdinSerialize,ShowInInspector] private IHoldInteractable currentIHoldInteractable;
+    [OdinSerialize,ShowInInspector] private IHoldInteractable activeHoldInteratable;
+
+    [SerializeField] float distance = 5f;
+    [SerializeField] LayerMask interactLayer;
+
+    [SerializeField] private Camera cam;
 
 
+    private void Awake()
+    {
+        if(cam == null)
+        {
+            Debug.LogError("Cam not assigned");
+        }
+    }
+
+
+    private void OnDisable()
+    {
+        if (activeHoldInteratable != null)
+        {
+            StopInteraction();
+        }
+    }
     public void InteractInput(InputAction.CallbackContext context)
     {
         if (!isActiveAndEnabled) return;
@@ -13,10 +41,22 @@ public class PlayerInteraction : MonoBehaviour
         {
             StartInteraction();
         }
+
+
+        if(context.phase == InputActionPhase.Canceled)
+        {
+            if (activeHoldInteratable !=null)
+            {
+                StopInteraction();
+            }
+        }
     }
 
 
-
+    private void Update()
+    {
+        RaycastCheck();
+    }
 
     public void StartInteraction()
     {
@@ -30,25 +70,58 @@ public class PlayerInteraction : MonoBehaviour
     bool ShouldInteract()
     {
 
-
-
-
-
-        return false;
+        return (currentIInteractableObject != null || currentIHoldInteractable != null)  && activeHoldInteratable == null;
     }
 
 
     private void PerformInteraction()
     {
-
+        if(currentIInteractableObject != null)
+        {
+            currentIInteractableObject.Interact();
+        }
+        else
+        {
+            activeHoldInteratable = currentIHoldInteractable;
+            activeHoldInteratable.StartInteract();
+        }
     }
 
 
     private void StopInteraction()
     {
+       
 
+        activeHoldInteratable.EndInteract();
+        activeHoldInteratable = null;
     }
 
 
 
+
+    private void RaycastCheck()
+    {
+        RaycastHit hit;
+
+        currentIInteractableObject = null;
+        currentIHoldInteractable = null;
+
+        if(Physics.Raycast(cam.transform.position,cam.transform.forward,out hit,distance,interactLayer)){
+
+
+           
+            currentIInteractableObject = hit.transform.GetComponentInParent<IInteractable>();
+
+            if(currentIInteractableObject == null)
+            {
+                currentIHoldInteractable = hit.transform.GetComponentInParent<IHoldInteractable>();
+               
+            }
+           
+           
+
+
+        }
+       
+    }
 }
