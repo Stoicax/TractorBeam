@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class InventoryUI : MonoBehaviour
 {
-    [SerializeField] private PlayerInventory playerInventory;
+    private Inventory inventory;
+
+    public Inventory Inventory => inventory;
     [SerializeField] private Transform slotContainer;
     [SerializeField] private InventorySlotUI slotPrefab;
 
@@ -13,13 +15,10 @@ public class InventoryUI : MonoBehaviour
     public IReadOnlyList<InventorySlotUI> SlotViews => slotViews;
 
 
-    private void Start()
-    {
-        GenerateSlots();
-    }
+  
     private void GenerateSlots()
     {
-        var inventory = playerInventory.Inventory;
+       
 
         for (int i = slotViews.Count; i < inventory.Slots.Count; i++)
         {
@@ -36,11 +35,12 @@ public class InventoryUI : MonoBehaviour
 
     }
 
-
     public void Refresh()
     {
-        
-            GenerateSlots();
+        if (inventory == null)
+            return;
+
+        GenerateSlots();
         
 
         foreach(var slot in SlotViews)
@@ -51,16 +51,51 @@ public class InventoryUI : MonoBehaviour
     }
 
 
-
     private void OnEnable()
     {
-        playerInventory.Inventory.OnInventoryChanged += Refresh;
-        Refresh();
+        if(inventory != null)
+        {
+            Inventory.OnInventoryChanged += Refresh;
+            Refresh();
+        }
+       
     }
 
+    public void BindInventory(Inventory newInventory)
+    {
+        if (inventory == newInventory)
+            return;
+
+        if (inventory != null)
+        {
+            Inventory.OnInventoryChanged -= Refresh;
+        }
+           
+       
+        foreach(var slot in slotViews)
+        {
+            Destroy(slot.gameObject);
+        }
+
+        slotViews.Clear();
+
+        inventory = newInventory;
+
+        if(inventory!=null && isActiveAndEnabled)
+        {
+            Inventory.OnInventoryChanged += Refresh;
+
+            Refresh();
+        }
+      
+
+    }
 
     private void OnDisable()
     {
-        playerInventory.Inventory.OnInventoryChanged -= Refresh;
+        if (inventory != null)
+        {
+            Inventory.OnInventoryChanged -= Refresh;
+        }
     }
 }

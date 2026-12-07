@@ -163,6 +163,60 @@ public class Inventory
     }
 
 
+    public bool MoveItem(int fromIndex, int toIndex)
+    {
+        if (fromIndex < 0 || toIndex < 0 || fromIndex >= slots.Count || toIndex >= slots.Count)
+            return false;
+        if (fromIndex == toIndex)
+            return false;
+
+        var from = slots[fromIndex];
+        var to = slots[toIndex];
+
+        if (from.IsEmpty)
+            return false;
+
+        if (to.IsEmpty)
+        {
+            
+            to.AddItem(from.ItemData, from.CurrentAmount);
+            from.RemoveItem(from.CurrentAmount);
+            OnInventoryChanged?.Invoke();
+            return true;
+            
+        }
+
+
+        if(to.ItemData == from.ItemData)
+        {
+          var resto = to.AddItem(from.ItemData, from.CurrentAmount);
+            var toRemove = from.CurrentAmount - resto;
+            if(toRemove <= 0)
+            {
+                return false;
+            }
+
+            from.RemoveItem(toRemove);
+
+            OnInventoryChanged?.Invoke();
+            return true;
+        }
+        else
+        {
+
+            var tempData = from.ItemData;
+            var tempAmount = from.CurrentAmount;
+            from.Clear();
+            from.AddItem(to.ItemData, to.CurrentAmount);
+            to.Clear();
+            to.AddItem(tempData, tempAmount);
+
+
+            OnInventoryChanged?.Invoke();
+            return true;
+        }
+
+    }
 
     public int GetItemAmount(ItemData data)
     {
