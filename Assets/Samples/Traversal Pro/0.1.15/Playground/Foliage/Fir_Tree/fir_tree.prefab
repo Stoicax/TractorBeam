@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1857896155070787809}
   - component: {fileID: 3314332457113341664}
   - component: {fileID: 4951562352467328123}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: tree_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61,6 +61,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -83,9 +85,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1812226870154465275
 GameObject:
@@ -98,7 +102,7 @@ GameObject:
   - component: {fileID: 4328697433872605745}
   - component: {fileID: 4718065499819640925}
   - component: {fileID: 7780301768852908181}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: tree_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148,6 +152,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -170,9 +176,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4004956946373320785
 GameObject:
@@ -185,7 +193,7 @@ GameObject:
   - component: {fileID: 2516282075222249286}
   - component: {fileID: 8685315786116737941}
   - component: {fileID: 8248220563280575388}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: tree_LOD2_a
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,6 +243,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -256,9 +266,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &5021891817593145120
 GameObject:
@@ -271,7 +283,7 @@ GameObject:
   - component: {fileID: 6794300930897787510}
   - component: {fileID: 8648129719824768963}
   - component: {fileID: 4808098987478022120}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: tree_LOD2_b
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -321,6 +333,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -342,9 +356,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &7112582683352996240
 GameObject:
@@ -357,7 +373,7 @@ GameObject:
   - component: {fileID: 5335018112150161515}
   - component: {fileID: 7868107440015187301}
   - component: {fileID: 4616298204958522358}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: tree_LOD2_c
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -407,6 +423,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -428,9 +446,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &7372125908947200660
 GameObject:
@@ -445,7 +465,9 @@ GameObject:
   - component: {fileID: 2817216241593470723}
   - component: {fileID: 8520938318846338775}
   - component: {fileID: 6538867050396196109}
-  m_Layer: 0
+  - component: {fileID: 1854249316589936121}
+  - component: {fileID: 6618357952032650162}
+  m_Layer: 9
   m_Name: fir_tree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -479,7 +501,7 @@ LODGroup:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7372125908947200660}
-  serializedVersion: 2
+  serializedVersion: 3
   m_LocalReferencePoint: {x: 0.07574463, y: 6.198228, z: -0.027554989}
   m_Size: 10
   m_FadeMode: 1
@@ -501,6 +523,7 @@ LODGroup:
     - renderer: {fileID: 4808098987478022120}
     - renderer: {fileID: 4616298204958522358}
   m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!136 &2817216241593470723
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -570,3 +593,45 @@ CapsuleCollider:
   m_Height: 4
   m_Direction: 1
   m_Center: {x: -0.09, y: 10, z: 0.04}
+--- !u!114 &1854249316589936121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7372125908947200660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e3bf962405644541a7b9bb09f48471f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapItem
+  itemdata: {fileID: 0}
+  currentHP: 0
+  materialSpawnImpulse: 2
+--- !u!54 &6618357952032650162
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7372125908947200660}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

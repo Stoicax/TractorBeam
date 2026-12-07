@@ -1,7 +1,6 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Sirenix;
 using Sirenix.Serialization;
 using Sirenix.OdinInspector;
 

@@ -1,0 +1,152 @@
+﻿using Sirenix.OdinInspector;
+using System.Linq;
+using UnityEngine;
+
+public class ScrapItem: MonoBehaviour
+{
+
+   [SerializeField] private ScrapItemData itemdata;
+
+
+    [SerializeField] private int currentHP;
+
+    [ShowInInspector, ReadOnly] private ScrapPlatform platform;
+
+    [ShowInInspector,ReadOnly] private bool isDismantled;
+     public float DismantleProgress => itemdata != null
+    ? Mathf.InverseLerp(itemdata.DismantleHP, 0, currentHP)
+    : 0f;
+
+
+    [SerializeField] private float materialSpawnImpulse = 2f;
+
+    public void Initialize(ScrapItemData data, ScrapPlatform platform)
+    {if(data == null )
+        {
+            Debug.LogError("Ckeck Data  ");
+            return;
+        }
+
+
+        itemdata = data;
+
+        if(platform != null)
+        {
+            this.platform = platform;
+        }
+   
+
+        isDismantled = false;
+        currentHP = itemdata.DismantleHP;
+
+
+
+    }
+
+    public void TakeDismantelDmg(int amount, ToolType tool)
+    {
+        if (isDismantled)
+        {
+            return;
+        }
+
+        if(amount <= 0)
+        {
+            return;
+        }
+       
+
+
+
+        if (CanDismantle(tool))
+        {
+            currentHP = Mathf.Max(0, currentHP - amount);
+
+            if (currentHP == 0)
+            {
+                CompleteDismantle();
+            }
+        }
+
+
+
+    }
+
+    private bool CanDismantle(ToolType tool)
+    {
+        if (itemdata == null)
+            return false;
+       
+        return itemdata.ToolsAllowed.Contains(tool);
+    }
+
+    private void CompleteDismantle()
+    {
+        //romper item poner animacion , crear los hijos y aplicarle algo de disicas al spawnear solo
+        isDismantled = true;
+
+        if(platform != null)
+        platform.RemoveItem(this);
+
+
+        SpawnMaterials();
+
+        Destroy(this.gameObject);
+
+
+    }
+
+
+
+    private void SpawnMaterials()
+    {
+        foreach (var mat in itemdata.MaterialsAfterDismantle)
+        {
+            if( mat == null)
+            {
+                continue;
+            }
+            if (mat.Material == null)
+            {
+                continue;
+            }
+            if (mat.Material.Prefab == null)
+            {
+                continue;
+            }
+            int amount = mat.GetRandomAmount();
+
+            if(amount <= 0)
+            {
+                continue;
+            }
+            //tengo que agregar la logica de posision y eso , pero luego 
+           
+
+            Vector3 impulseDirection = Random.insideUnitSphere;
+            impulseDirection = new Vector3(impulseDirection.x, Mathf.Abs(impulseDirection.y), impulseDirection.z);
+
+            var item = Instantiate(mat.Material.Prefab,transform.position,Quaternion.identity);
+
+            var rb = item.GetComponentInParent<Rigidbody>();
+
+           
+
+            if(item.TryGetComponent<MaterialItem>(out MaterialItem mate)){
+                mate.Initialize(mat.Material, amount);
+            }
+            else
+            {
+                Destroy(item);
+                Debug.LogWarning($"No Material item in {mat}");
+            }
+            if (rb != null)
+            {
+                rb.AddForce(impulseDirection * materialSpawnImpulse, ForceMode.Impulse);
+            }
+        }
+
+
+
+    }
+}
