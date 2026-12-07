@@ -1,10 +1,10 @@
 
 using UnityEngine;
 
-public class MaterialItem : MonoBehaviour
+public class MaterialItem : MonoBehaviour,IInteractable
 {
     private MaterialsItemData itemData;
-    private int amount;
+    [SerializeField]private int amount;
 
     public void Initialize(MaterialsItemData data, int amount)
     {
@@ -19,5 +19,23 @@ public class MaterialItem : MonoBehaviour
             itemData = data;
         this.amount = amount;
         
+    }
+
+    public void Interact(GameObject player)
+    {
+        if (player == null)
+            return;
+
+        var inventory = player.GetComponentInParent<PlayerInventory>();
+
+        if (inventory == null)
+            return;
+
+        amount = inventory.Inventory.AddItem(itemData,amount);
+
+        if(amount <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 }

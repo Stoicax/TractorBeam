@@ -15,5 +15,6 @@ MonoBehaviour:
   itemName: 
   id: 
   prefab: {fileID: 7705312665086704754, guid: 887719c450cabd24ebde54b6cd4f4785, type: 3}
-  value: 213
+  maxStack: 1
   icon: {fileID: 0}
+  value: 213

@@ -18,7 +18,7 @@ MonoBehaviour:
   maxStack: 1
   icon: {fileID: 0}
   toolUseMode: 1
-  toolType: 1
+  toolType: 0
   damage: 5
   useInterval: 0.5
   range: 10

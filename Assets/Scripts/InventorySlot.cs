@@ -1,7 +1,7 @@
 using UnityEngine;
 
 using System;
-using Unity.Mathematics;
+
 
 
 [Serializable]
@@ -57,8 +57,12 @@ public class InventorySlot
     public int RemoveItem(int amount)
     {
 
-        if (amount <= 0 || IsEmpty)
+
+        if (amount <= 0)
             return 0;
+
+        if (IsEmpty)
+            return amount;
 
         int amountToRemove = Mathf.Min(currentAmount, amount);
 
@@ -70,7 +74,7 @@ public class InventorySlot
 
         }
 
-        return amountToRemove;
+        return amount-amountToRemove;
     }
 
     public void Clear()

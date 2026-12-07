@@ -1,9 +1,9 @@
 using UnityEngine;
 
 
-public interface IInteractable
+public interface IInteractable 
 {
-    void Interact();
+    void Interact(GameObject player);
 }
 
 public interface IHoldInteractable

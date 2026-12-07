@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6016957840340860063}
   - component: {fileID: 6192513576612409329}
   - component: {fileID: 2533082201220416731}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: wedge_3x2
   m_TagString: Untagged
   m_Icon: {fileID: 0}

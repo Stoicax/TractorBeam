@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class InteractableSimple : MonoBehaviour,IInteractable
 {
-    public void Interact()
+   
+
+    public void Interact(GameObject player)
     {
-        Debug.Log("IInteractable Interact");
+        throw new System.NotImplementedException();
     }
 }

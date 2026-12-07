@@ -77,7 +77,7 @@ public class PlayerInteraction : MonoBehaviour
     {
         if(currentIInteractableObject != null)
         {
-            currentIInteractableObject.Interact();
+            currentIInteractableObject.Interact(gameObject);
         }
         else
         {
