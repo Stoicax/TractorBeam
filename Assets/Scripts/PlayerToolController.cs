@@ -7,8 +7,9 @@ public class PlayerToolController : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private LayerMask toolLayerMask;
     [SerializeField] private DismantleTool currentTool;
-   
 
+    [SerializeField] private PlayerEquipment playerEquipment;
+    [SerializeField] private Transform toolHolder;
 
     private bool isUsingTool;
 
@@ -23,9 +24,16 @@ public class PlayerToolController : MonoBehaviour
             Debug.LogError("Cam not assigned");
         }
     }
+    private void OnEnable()
+    {
+        playerEquipment.OnActiveEquipmentChanged += RefreshCurrentTool;
+        RefreshCurrentTool();
+    }
+
     private void OnDisable()
     {
-        isUsingTool = false;
+        playerEquipment.OnActiveEquipmentChanged -= RefreshCurrentTool;
+        ClearCurrentTool();
     }
 
     private void Update() { 
@@ -36,6 +44,38 @@ public class PlayerToolController : MonoBehaviour
 
         TryUseCurrentTool();
      }    
+    }
+
+
+    private void RefreshCurrentTool()
+    {
+        ClearCurrentTool();
+
+        if (playerEquipment.ActiveEquipment is not ToolData toolData)
+            return;
+
+        if (toolData.HeldPrefab == null || toolHolder == null)
+            return;
+
+        currentTool = Instantiate(toolData.HeldPrefab, toolHolder);
+
+        currentTool.transform.localPosition = Vector3.zero;
+        currentTool.transform.localRotation = Quaternion.identity;
+
+        currentTool.Initialize(toolData);
+    }
+
+    private void ClearCurrentTool()
+    {
+        isUsingTool = false;
+
+        if (currentTool != null)
+        {
+            currentTool.gameObject.SetActive(false);
+            Destroy(currentTool.gameObject);
+        }
+
+        currentTool = null;
     }
 
     private void TryUseCurrentTool()

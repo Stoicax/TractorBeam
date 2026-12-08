@@ -5,6 +5,7 @@ public class PlayerMenuController : MonoBehaviour
 {
     [SerializeField] private InventoryMenu inventoryMenu;
     [SerializeField] private PlayerInput playerInput;
+    [SerializeField] private InventoryDragController dragController;
 
     private bool isMenuOpen;
 
@@ -51,6 +52,7 @@ public class PlayerMenuController : MonoBehaviour
         inventoryMenu.gameObject.SetActive(false);
         isMenuOpen = false;
 
+        dragController.EndDrag();
         playerInput.SwitchCurrentActionMap("Player");
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

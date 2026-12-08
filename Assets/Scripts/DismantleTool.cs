@@ -29,10 +29,10 @@ public class DismantleTool : MonoBehaviour
 
     public bool TryUse(ScrapItem target)
     {
-        Debug.Log("1");
+      
         if (!CanUse())
             return false;
-        Debug.Log("2");
+       
 
         if (target == null)
             return false;

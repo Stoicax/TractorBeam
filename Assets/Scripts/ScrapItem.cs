@@ -82,7 +82,7 @@ public class ScrapItem: MonoBehaviour
 
     private void CompleteDismantle()
     {
-        //romper item poner animacion , crear los hijos y aplicarle algo de disicas al spawnear solo
+        
         isDismantled = true;
 
         if(platform != null)
@@ -120,7 +120,7 @@ public class ScrapItem: MonoBehaviour
             {
                 continue;
             }
-            //tengo que agregar la logica de posision y eso , pero luego 
+           
            
 
             Vector3 impulseDirection = Random.insideUnitSphere;

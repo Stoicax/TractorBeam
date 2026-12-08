@@ -13,6 +13,9 @@ public class ToolData : EquipmentData
 
     [SerializeField] private float range = 2;
 
+    [SerializeField] private DismantleTool heldPrefab;
+
+    public DismantleTool HeldPrefab => heldPrefab;
     public ToolUseMode ToolUseMode => toolUseMode; 
     public ToolType ToolType => toolType; 
     public int Damage => damage; 

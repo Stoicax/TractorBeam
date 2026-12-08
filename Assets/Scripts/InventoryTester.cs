@@ -6,11 +6,26 @@ public class InventoryTester : MonoBehaviour
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private InventoryUI inventoryUI;
     [SerializeField] private ItemData testItem;
+    [SerializeField] private ToolData testTool;
 
     [SerializeField] private int amount = 30;
     [SerializeField] private int slotsToAdd = 4;
     [SerializeField] private int slotIndex;
 
+
+    [Button("Add Test Tool")]
+    private void AddTestTool()
+    {
+        if (playerInventory == null || testTool == null)
+            return;
+
+        int remaining = playerInventory.Inventory.AddItem(testTool, 1);
+
+        if (remaining == 0)
+            Debug.Log("Tool added successfully");
+        else
+            Debug.LogWarning("Inventory is full");
+    }
     [Button]
     private void AddTestItem()
     {

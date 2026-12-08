@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 9167996691230914736}
   - component: {fileID: 48057326608481067}
   - component: {fileID: 7847379957452216490}
-  m_Layer: 0
+  - component: {fileID: 8762347134489139993}
+  m_Layer: 8
   m_Name: wall_2x1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62,6 +63,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -83,9 +86,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!65 &7847379957452216490
 BoxCollider:
@@ -108,3 +113,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 1.0000002, z: 0.19999999}
   m_Center: {x: 0, y: 0.49000004, z: 0.120000005}
+--- !u!114 &8762347134489139993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469011227959976750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a13597f45fb5d23489a74851d633d38c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentWorldItem
+  itemData: {fileID: 11400000, guid: d15be2bfedba3a642a6dd046b32439af, type: 2}
