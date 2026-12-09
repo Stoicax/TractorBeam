@@ -338,7 +338,15 @@ public class Inventory
     }
 
 
+    public int GetIndex(InventorySlot slot)
+    {
+        if (slot == null)
+            return -1;
 
+
+        return slots.FindIndex(indexSlot => indexSlot == slot); 
+
+    }
 
     public bool MoveItem(int fromIndex, int toIndex)
     {

@@ -7,6 +7,9 @@ public class PlayerMenuController : MonoBehaviour
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private InventoryDragController dragController;
 
+    [SerializeField] private SellingUI sellingUI;
+    [SerializeField] private PlayerWallet playerWallet;
+
     private bool isMenuOpen;
 
     public bool IsMenuOpen => isMenuOpen;
@@ -16,6 +19,8 @@ public class PlayerMenuController : MonoBehaviour
         if (isMenuOpen)
             return;
 
+        sellingUI.Unbind();
+        sellingUI.gameObject.SetActive(false);
 
         inventoryMenu.OpenPlayerInventory();
 
@@ -47,6 +52,11 @@ public class PlayerMenuController : MonoBehaviour
     {
         if (!isMenuOpen)
             return;
+
+        sellingUI.Unbind();
+        sellingUI.gameObject.SetActive(false);
+
+
         inventoryMenu.CloseInventory();
 
         inventoryMenu.gameObject.SetActive(false);
@@ -83,4 +93,18 @@ public class PlayerMenuController : MonoBehaviour
 
        
     }
+
+    public void OpenSellingMenu(SellingStation station)
+    {
+        if (station == null)
+            return;
+
+        OpenExternalMenu(station.Inventory);
+
+        sellingUI.gameObject.SetActive(true);
+
+        sellingUI.Bind(station, playerWallet);
+
+    }
+
 }
