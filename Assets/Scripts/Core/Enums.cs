@@ -11,3 +11,12 @@ public enum ToolType
     Drill,
     Wrench
 }
+
+public enum UpgradeCategory
+{
+    Tools,
+    TractorBeams,
+    Storage,
+    Automation,
+    Facilities
+}

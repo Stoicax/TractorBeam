@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55acf6011891301458a2c736f3dd2eb3, type: 3}
+  m_Name: FolderColorSettings_Perso_Stoica
+  m_EditorClassIdentifier: FolderColor.Editor::FolderColor.Editor.FolderColorDatabase
+  Mode: 1
+  UserId: 
+  IconEntries:
+  - Guid: 5aeb28d57ff021d46a9deb0a495b1e2a
+    IconPath: FileFolder.png
+    IconColor: {r: 0.9914118, g: 1, b: 0, a: 1}
+    HighlightName: 1
+    HighlightChildren: 0
+  - Guid: 2b1dffc5cd4c7514ebb2b8c6ad535886
+    IconPath: FileFolder.png
+    IconColor: {r: 0.9914118, g: 1, b: 0, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: d1fc4398ad17180428c06151b4ec9357
+    IconPath: FileFolder.png
+    IconColor: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 0b69b950884db8d4baebf666fcd81b08
+    IconPath: FileFolder.png
+    IconColor: {r: 0.17962423, g: 0.7830189, b: 0, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 6039adeb863919e4c9d527245a66192a
+    IconPath: FileFolder.png
+    IconColor: {r: 0.17962423, g: 0.7830189, b: 0, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 00c69133f72b7b241909ef9ed44b1a29
+    IconPath: FileFolder.png
+    IconColor: {r: 0.17962423, g: 0.7830189, b: 0, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: de27dd33a9c491c4da94591dfe251ff8
+    IconPath: FileFolder.png
+    IconColor: {r: 0.17962423, g: 0.7830189, b: 0, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 0254397b4f13c09459978e301485976b
+    IconPath: FileFolder.png
+    IconColor: {r: 0.60543734, g: 0.04405483, b: 0.8490566, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 2de8f063b60387b4da333b8e4a164765
+    IconPath: FileFolder.png
+    IconColor: {r: 0.60543734, g: 0.04405483, b: 0.8490566, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 3014e212f6e62ee4682667c52678414e
+    IconPath: FileFolder.png
+    IconColor: {r: 0.60543734, g: 0.04405483, b: 0.8490566, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 6663681483d58dd4e92484a95aa451c7
+    IconPath: FileFolder.png
+    IconColor: {r: 0.66, g: 0.34319592, b: 0.19206001, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 8fbe69f729393e74aabafce296156ae3
+    IconPath: FileFolder.png
+    IconColor: {r: 1, g: 0.39841667, b: 0, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 81d089c05a2ced44bacad4a049650f45
+    IconPath: FileFolder.png
+    IconColor: {r: 0, g: 0.7971333, b: 0.9811321, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: b02d25638286ce0478fa672a3a999bba
+    IconPath: AbaseFolder.png
+    IconColor: {r: 0.20267922, g: 0.28122097, b: 0.7735849, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: d65eb58bcd6a01c43be2261d9806a7a6
+    IconPath: FileFolder.png
+    IconColor: {r: 0.803962, g: 0.809, b: 0.16665398, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 94a50559f964068468e15fb69398228a
+    IconPath: FileFolder.png
+    IconColor: {r: 0.803962, g: 0.809, b: 0.16665398, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: d68ab2aeeb6264647ae3463edc26734f
+    IconPath: FileFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 983a67531b7c3ce418ce2f3485b3dea9
+    IconPath: FileFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 7f494a0e218b3534c982cda248e94bae
+    IconPath: FileFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 0e5cc542f3efe854286d0e84ee8f47fd
+    IconPath: FileFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: b0e5a1721388ec44b9ed573df22bb73e
+    IconPath: FileFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  Entries: []
