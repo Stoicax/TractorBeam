@@ -11134,6 +11134,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 382924577}
+  - component: {fileID: 382924578}
   m_Layer: 0
   m_Name: UpgradeManager
   m_TagString: Untagged
@@ -11156,6 +11157,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1661081133}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &382924578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382924576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60baf8df4fcf2a248bee15d6da2d5b5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
 --- !u!1 &384051766
 GameObject:
   m_ObjectHideFlags: 0
@@ -44236,13 +44249,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1521491917}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1459205001}
-  m_Father: {fileID: 748272065462333937}
+  m_Father: {fileID: 1872066670}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -51845,6 +51858,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1793978369}
   - component: {fileID: 1793978368}
+  - component: {fileID: 1793978370}
   m_Layer: 0
   m_Name: Tester
   m_TagString: Untagged
@@ -51886,6 +51900,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1347732231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1793978370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793978367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8c1b40a7af1f945a6de78f2f84e1a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeTester
+  upgradeManager: {fileID: 382924578}
+  testUpgrade: {fileID: 11400000, guid: 2dac75a44016e1242aa0f5339ac5abb8, type: 2}
+  playerInventory: {fileID: 1815251017}
+  wallet: {fileID: 1815251026}
 --- !u!4 &1794020543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1825683789967608858, guid: 2dd9331d74d35df4fae707f8afdc5f36, type: 3}
@@ -52461,7 +52491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
   inventory:
-    capacity: 48
+    capacity: 16
     slots: []
     equipmentOnly: 0
 --- !u!114 &1815251020
@@ -54181,6 +54211,7 @@ RectTransform:
   - {fileID: 1835613773}
   - {fileID: 1902512227}
   - {fileID: 1243428673}
+  - {fileID: 1521491918}
   m_Father: {fileID: 748272065462333937}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -61612,7 +61643,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1872066670}
-  - {fileID: 1521491918}
   m_Father: {fileID: 2043747857}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

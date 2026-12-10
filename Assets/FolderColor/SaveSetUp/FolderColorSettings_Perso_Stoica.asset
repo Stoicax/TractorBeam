@@ -120,4 +120,24 @@ MonoBehaviour:
     IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
     HighlightName: 1
     HighlightChildren: 1
+  - Guid: f415c2b3f6269b041bb5b0eedc7ca338
+    IconPath: PrefabFolder.png
+    IconColor: {r: 1, g: 0.53620005, b: 0.227, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: fab3453815ad4ff499a47cc0f554b576
+    IconPath: PrefabFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: aa81508037e1ee44db6c2b19cba2a462
+    IconPath: PrefabFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 54daf53efb1ed44488c6daf492b32f5a
+    IconPath: PrefabFolder.png
+    IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
   Entries: []

@@ -183,7 +183,38 @@ public class UpgradeManager : MonoBehaviour
 
     public bool TryPurchase(UpgradeData upgrade)
     {
-        return false;
+
+        if (!CanPurchase(upgrade))
+        {
+            return false;
+        }
+
+        var next = GetNextLevelData(upgrade);
+        var current = GetCurrentLevel(upgrade);
+
+        if (!wallet.TrySpendCredits(next.CreditCost))
+        {
+            return false;
+        }
+
+
+        foreach (var item in next.Requirements)
+        {
+            context.PlayerInventory.RemoveItem(item.Item, item.Amount);
+
+        }
+
+        foreach (var effect in next.Effects )
+        {
+
+            effect.Apply(context);
+        }
+
+        acquiredLevels[upgrade] = current + 1;
+
+        OnUpgradesChanged?.Invoke();
+
+        return true;
     }
 
 }

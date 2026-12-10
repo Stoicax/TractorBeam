@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f2e0c54dabd3a645b6bb2ea0c82fb7b, type: 3}
+  m_Name: Upgrade_InventoryCapacity
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  id: Inventory_Capacity
+  upgradeName: Inventory Capacity
+  description: Increases player inventory capacity.
+  icon: {fileID: 0}
+  category: 2
+  levels:
+  - creditCost: 100
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 5
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: a609cb005a7c3714d9a77013b8f783bf, type: 2}
+  - creditCost: 250
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 10
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: a609cb005a7c3714d9a77013b8f783bf, type: 2}
+  - creditCost: 500
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 20
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: d5243f68d549abe4b95d662817b641c8, type: 2}
