@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Screw
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   itemName: 
+  itemDescription: 
   id: 
   prefab: {fileID: 469011227959976750, guid: a0c68d9958278a044affea23ad794c57, type: 3}
   maxStack: 1
@@ -20,6 +21,6 @@ MonoBehaviour:
   toolUseMode: 0
   toolType: 0
   damage: 5
-  useInterval: 0.5
-  range: 10
+  useInterval: 2
+  range: 5
   heldPrefab: {fileID: -5382557638478961560, guid: 5823a7871a03a2d409f4deeb2a476cf5, type: 3}

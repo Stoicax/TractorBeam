@@ -10,6 +10,10 @@ public class PlayerMenuController : MonoBehaviour
     [SerializeField] private SellingUI sellingUI;
     [SerializeField] private PlayerWallet playerWallet;
 
+    [Header("Upgrades")]
+    [SerializeField] private GameObject upgradeMenu;
+    [SerializeField] private UpgradeUI upgradeUI;
+
     private bool isMenuOpen;
 
     public bool IsMenuOpen => isMenuOpen;
@@ -22,7 +26,9 @@ public class PlayerMenuController : MonoBehaviour
         sellingUI.Unbind();
         sellingUI.gameObject.SetActive(false);
 
+        inventoryMenu.gameObject.SetActive(true);
         inventoryMenu.OpenPlayerInventory();
+        
 
         EnableMenu();
     }
@@ -32,8 +38,9 @@ public class PlayerMenuController : MonoBehaviour
         if (isMenuOpen || externalInventory == null)
             return;
 
-
+        inventoryMenu.gameObject.SetActive(true);
         inventoryMenu.OpenExternalInventory(externalInventory);
+      
 
         EnableMenu();
 
@@ -41,7 +48,7 @@ public class PlayerMenuController : MonoBehaviour
 
     private void EnableMenu()
     {
-        inventoryMenu.gameObject.SetActive(true);
+       
         isMenuOpen = true;
         playerInput.SwitchCurrentActionMap("UI");
         Cursor.lockState = CursorLockMode.Confined;
@@ -60,7 +67,12 @@ public class PlayerMenuController : MonoBehaviour
         inventoryMenu.CloseInventory();
 
         inventoryMenu.gameObject.SetActive(false);
+
+        upgradeUI.Unbind();
+        upgradeMenu.SetActive(false);
+
         isMenuOpen = false;
+       
 
         dragController.EndDrag();
         playerInput.SwitchCurrentActionMap("Player");
@@ -96,7 +108,7 @@ public class PlayerMenuController : MonoBehaviour
 
     public void OpenSellingMenu(SellingStation station)
     {
-        if (station == null)
+        if (station == null || IsMenuOpen)
             return;
 
         OpenExternalMenu(station.Inventory);
@@ -106,5 +118,21 @@ public class PlayerMenuController : MonoBehaviour
         sellingUI.Bind(station, playerWallet);
 
     }
+    public void OpenUpgradeMenu(UpgradeStation station)
+    {
+        if(station == null ||station.UpgradeManager == null)
+        {
+            return;
+        }
 
+        CloseMenu();
+
+        upgradeMenu.SetActive(true);
+
+        upgradeUI.Bind(station.UpgradeManager, inventoryMenu.PlayerInventory, playerWallet);
+
+        EnableMenu();
+
+    }
+   
 }

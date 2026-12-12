@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f2e0c54dabd3a645b6bb2ea0c82fb7b, type: 3}
+  m_Name: UpgradeWrenchDamage
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  id: UpgradeWrenchDamage
+  upgradeName: UpgradeWrenchDamage
+  description: 
+  icon: {fileID: 0}
+  category: 0
+  levels:
+  - creditCost: 100
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 5
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 5159940a5e35d234fa3bc46a56f49d86, type: 2}
+  - creditCost: 250
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 10
+    - item: {fileID: 11400000, guid: 0e85ac05219554548bf65a27bc4acca1, type: 2}
+      amount: 2
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 513b6888c8f16f44e947a147f4ce712f, type: 2}
+  - creditCost: 500
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 20
+    - item: {fileID: 11400000, guid: 0e85ac05219554548bf65a27bc4acca1, type: 2}
+      amount: 5
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 291b00fe26f16904494e763e80506de2, type: 2}

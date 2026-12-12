@@ -1,16 +1,23 @@
 using UnityEngine;
 
-public class UpgradeStation : MonoBehaviour
+public class UpgradeStation : MonoBehaviour, IInteractable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private UpgradeManager upgradeManager;
 
-    // Update is called once per frame
-    void Update()
+    public UpgradeManager UpgradeManager => upgradeManager;
+
+    public void Interact(GameObject player)
     {
-        
+        if (player == null || upgradeManager == null)
+            return;
+
+
+        var pMC = player.GetComponentInParent<PlayerMenuController>();
+
+        if (pMC == null)
+            return;
+
+        pMC.OpenUpgradeMenu(this);
+
     }
 }

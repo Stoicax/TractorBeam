@@ -3,6 +3,7 @@ using UnityEngine;
 public class InventoryMenu : MonoBehaviour
 {
     [SerializeField] private PlayerInventory playerInventory;
+    public Inventory PlayerInventory => playerInventory.Inventory;
     [SerializeField] private InventoryUI playerInventoryUI;
     [SerializeField] private InventoryUI externalInventoryUI;
     [SerializeField] private GameObject externalInventoryPanel;

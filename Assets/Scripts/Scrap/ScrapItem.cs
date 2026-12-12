@@ -19,6 +19,7 @@ public class ScrapItem: MonoBehaviour
 
 
     [SerializeField] private float materialSpawnImpulse = 2f;
+    public ScrapItemData ItemData => itemdata;
 
     public void Initialize(ScrapItemData data, ScrapPlatform platform)
     {if(data == null )
@@ -72,7 +73,7 @@ public class ScrapItem: MonoBehaviour
 
     }
 
-    private bool CanDismantle(ToolType tool)
+    public bool CanDismantle(ToolType tool)
     {
         if (itemdata == null)
             return false;

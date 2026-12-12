@@ -10,6 +10,8 @@ public class PlayerToolController : MonoBehaviour
 
     [SerializeField] private PlayerEquipment playerEquipment;
     [SerializeField] private Transform toolHolder;
+    [SerializeField] private ToolStatsManager toolStatsManager;
+    [SerializeField] private ToolFeedbackUI toolFeedbackUI;
 
     private bool isUsingTool;
 
@@ -62,7 +64,7 @@ public class PlayerToolController : MonoBehaviour
         currentTool.transform.localPosition = Vector3.zero;
         currentTool.transform.localRotation = Quaternion.identity;
 
-        currentTool.Initialize(toolData);
+        currentTool.Initialize(toolData, toolStatsManager);
     }
 
     private void ClearCurrentTool()
@@ -82,9 +84,18 @@ public class PlayerToolController : MonoBehaviour
     {
         if (!ShouldInteract())
             return;
+        var target = GetTarget();
 
+        if (target == null)
+            return;
 
-        currentTool.TryUse(GetTarget());
+        if (!target.CanDismantle(currentTool.ToolData.ToolType))
+        {
+            toolFeedbackUI.ShowMessage("Incorrect tool");
+            return;
+        }
+
+        currentTool.TryUse(target);
 
     }
 
@@ -124,7 +135,8 @@ public class PlayerToolController : MonoBehaviour
 
         
             isUsingTool = true;
-            TryUseCurrentTool();
+        
+        TryUseCurrentTool();
        
 
        
@@ -137,7 +149,7 @@ public class PlayerToolController : MonoBehaviour
         RaycastHit hit;
 
 
-        if (Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit, currentTool.ToolData.Range, toolLayerMask))
+        if (Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit, currentTool.CurrentRange, toolLayerMask))
         {
 
            

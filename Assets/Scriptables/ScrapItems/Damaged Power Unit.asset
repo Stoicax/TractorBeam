@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ccc2535a45b6444db0106e660d5b30f, type: 3}
+  m_Name: Damaged Power Unit
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapItemData
+  itemName: Damaged Power Unit
+  itemDescription: 
+  id: Damaged Power Unit
+  prefab: {fileID: 1970943279850310, guid: d5d61a4685dd27a44a073035757d4ebf, type: 3}
+  maxStack: 0
+  icon: {fileID: 0}
+  value: 0
+  dismantleHP: 35
+  materialsAfterDismantle:
+  - minAmount: 4
+    maxAmount: 6
+    material: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+  - minAmount: 2
+    maxAmount: 4
+    material: {fileID: 11400000, guid: c73a1d06259eba449b1c79e1f3688b03, type: 2}
+  - minAmount: 1
+    maxAmount: 3
+    material: {fileID: 11400000, guid: 17827f0cdfaeeb54b899ded159d22396, type: 2}
+  - minAmount: 1
+    maxAmount: 3
+    material: {fileID: 11400000, guid: f1eab1bbb74ed5c4aaab0bd0b4717603, type: 2}
+  toolsAllowed: 0000000001000000i

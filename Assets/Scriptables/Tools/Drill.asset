@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Drill
   m_EditorClassIdentifier: Assembly-CSharp::ToolData
   itemName: 
+  itemDescription: 
   id: 
   prefab: {fileID: 1802035017791400582, guid: b69fb016676ecfb4198652bc09b9ae52, type: 3}
   maxStack: 1
@@ -20,6 +21,6 @@ MonoBehaviour:
   toolUseMode: 1
   toolType: 1
   damage: 5
-  useInterval: 0.5
-  range: 10
+  useInterval: 1
+  range: 5
   heldPrefab: {fileID: -8161544249785169432, guid: 06d867a51f9398d4b8e475efa64e1e57, type: 3}

@@ -11,9 +11,22 @@ public class UpgradeManager : MonoBehaviour
 
     public event Action OnUpgradesChanged;
 
+    [Header("Player References")]
+    [SerializeField] private PlayerInventory playerInventory;
+    [SerializeField] private PlayerWallet playerWallet;
+    [SerializeField] private ToolStatsManager toolStatsManager;
+
+    private void Start()
+    {
+        if (playerInventory == null || playerWallet == null)
+            return;
+
+        Initialize(playerInventory.Inventory, playerWallet);
+    }
+
     public void Initialize(Inventory playerInventory, PlayerWallet playerWallet)
     {
-        context = new UpgradeContext(playerInventory);
+        context = new UpgradeContext(playerInventory, toolStatsManager);
         wallet = playerWallet;
     }
 

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f2e0c54dabd3a645b6bb2ea0c82fb7b, type: 3}
+  m_Name: UpgradeScrewDamage
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  id: UpgradeScrewDamage
+  upgradeName: UpgradeScrewDamage
+  description: 
+  icon: {fileID: 0}
+  category: 0
+  levels:
+  - creditCost: 100
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 5
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: a28cf1081127e724290b28618081aede, type: 2}
+  - creditCost: 250
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 10
+    - item: {fileID: 11400000, guid: 0e85ac05219554548bf65a27bc4acca1, type: 2}
+      amount: 2
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 3d95554fbb49d1944b8d3d80a70ff8fc, type: 2}
+  - creditCost: 500
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 20
+    - item: {fileID: 11400000, guid: 0e85ac05219554548bf65a27bc4acca1, type: 2}
+      amount: 5
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 485302fabd12568429bfd8cae8d7cfba, type: 2}

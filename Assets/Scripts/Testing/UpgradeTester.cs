@@ -8,18 +8,7 @@ public class UpgradeTester : MonoBehaviour
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private PlayerWallet wallet;
 
-    private void Start()
-    {
-        if (playerInventory == null ||
-    playerInventory.Inventory == null ||
-    upgradeManager == null ||
-    wallet == null)
-        {
-            return;
-        }
-
-        upgradeManager.Initialize(playerInventory.Inventory, wallet);
-    }
+  
 
     [Button("Add Test Credits")]
     private void AddTestCredits()

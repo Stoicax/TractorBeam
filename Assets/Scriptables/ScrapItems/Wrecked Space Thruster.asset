@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ccc2535a45b6444db0106e660d5b30f, type: 3}
+  m_Name: Wrecked Space Thruster
+  m_EditorClassIdentifier: Assembly-CSharp::ScrapItemData
+  itemName: Wrecked Space Thruster
+  itemDescription: 
+  id: Wrecked Space Thruster
+  prefab: {fileID: 1716866361802238, guid: aca95b7144ebd9d43b90bd779762e272, type: 3}
+  maxStack: 0
+  icon: {fileID: 0}
+  value: 0
+  dismantleHP: 45
+  materialsAfterDismantle:
+  - minAmount: 7
+    maxAmount: 9
+    material: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+  - minAmount: 3
+    maxAmount: 5
+    material: {fileID: 11400000, guid: 0e85ac05219554548bf65a27bc4acca1, type: 2}
+  - minAmount: 1
+    maxAmount: 3
+    material: {fileID: 11400000, guid: f1eab1bbb74ed5c4aaab0bd0b4717603, type: 2}
+  - minAmount: 1
+    maxAmount: 3
+    material: {fileID: 11400000, guid: 983ae8d0d82f90d45a6e9cb478348fb1, type: 2}
+  toolsAllowed: 0200000001000000i
