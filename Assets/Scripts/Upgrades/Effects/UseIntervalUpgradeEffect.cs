@@ -18,13 +18,16 @@ public class UseIntervalUpgradeEffect : UpgradeEffect
 
     }
 
-    public override void Apply(UpgradeContext context)
+    public override bool Apply(UpgradeContext context)
     {
         if (CanApply(context))
         {
             var tool = context.ToolStatsManager;
 
             tool.ReduceUseInterval(toolType, intervalReduction);
+            return true;
         }
+
+        return false;
     }
 }

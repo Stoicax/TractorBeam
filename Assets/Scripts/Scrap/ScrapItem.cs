@@ -19,6 +19,7 @@ public class ScrapItem: MonoBehaviour
 
 
     [SerializeField] private float materialSpawnImpulse = 2f;
+    [SerializeField] private float materialSpawnRadius = 0.5f;
     public ScrapItemData ItemData => itemdata;
 
     public void Initialize(ScrapItemData data, ScrapPlatform platform)
@@ -127,7 +128,12 @@ public class ScrapItem: MonoBehaviour
             Vector3 impulseDirection = Random.insideUnitSphere;
             impulseDirection = new Vector3(impulseDirection.x, Mathf.Abs(impulseDirection.y), impulseDirection.z);
 
-            var item = Instantiate(mat.Material.Prefab,transform.position,Quaternion.identity);
+            Vector2 randomPosition = Random.insideUnitCircle * materialSpawnRadius;
+
+            Vector3 spawnPosition = transform.position +
+                new Vector3(randomPosition.x, 0.3f, randomPosition.y);
+
+            var item = Instantiate(mat.Material.Prefab,spawnPosition, Quaternion.identity);
 
             var rb = item.GetComponentInParent<Rigidbody>();
 
@@ -138,6 +144,13 @@ public class ScrapItem: MonoBehaviour
             }
             else
             {
+                var  Colliders = GetComponentsInChildren<Collider>();
+
+                foreach (var coll in Colliders)
+                {
+                    coll.enabled = false;
+                }
+
                 Destroy(item);
                 Debug.LogWarning($"No Material item in {mat}");
             }

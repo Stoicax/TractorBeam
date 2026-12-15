@@ -248,7 +248,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrapItem
   itemdata: {fileID: 0}
   currentHP: 0
-  materialSpawnImpulse: 0.5
+  materialSpawnImpulse: 0
+  materialSpawnRadius: 2
 --- !u!65 &-3622498004642902209
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -10812,6 +10812,8 @@ MonoBehaviour:
   playerInventory: {fileID: 1815251017}
   playerWallet: {fileID: 1815251026}
   toolStatsManager: {fileID: 1366415339}
+  toolUnlockManager: {fileID: 1770999121}
+  playerItemReceiver: {fileID: 8258152660030835947}
 --- !u!1001 &384226990
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40452,6 +40454,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1093564017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &1412238255 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 4853997153136439084, guid: 2970aa4eefa668c4f84c9b9864eb4833, type: 3}
+  m_PrefabInstance: {fileID: 8258152660030835943}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1412897983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48892,6 +48899,7 @@ Transform:
   - {fileID: 1535549543}
   - {fileID: 382924577}
   - {fileID: 1366415338}
+  - {fileID: 1770999120}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1662417785 stripped
@@ -51478,6 +51486,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fcb76da10e797fe4f9e71923e2f62c95, type: 3}
+--- !u!1 &1770999119
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1770999120}
+  - component: {fileID: 1770999121}
+  m_Layer: 0
+  m_Name: ToolUnlockManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1770999120
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770999119}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1661081133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1770999121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770999119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71a1f9fe145a36f4db018a59d610e0e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToolUnlockManager
+  startingTools: 02000000i
 --- !u!1 &1776638214
 GameObject:
   m_ObjectHideFlags: 0
@@ -51878,7 +51931,7 @@ MonoBehaviour:
   playerInventory: {fileID: 1815251017}
   inventoryUI: {fileID: 2436801868257322796}
   testItem: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
-  testTool: {fileID: 11400000, guid: d15be2bfedba3a642a6dd046b32439af, type: 2}
+  testTool: {fileID: 11400000, guid: f5615597dd6c46642a60ae2979a57fd1, type: 2}
   amount: 30
   slotsToAdd: 4
   slotIndex: 0
@@ -61943,6 +61996,10 @@ PrefabInstance:
       propertyPath: dropPoint
       value: 
       objectReference: {fileID: 1662427680}
+    - target: {fileID: 5724383673356518529, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
+      propertyPath: playerItemDropper
+      value: 
+      objectReference: {fileID: 8258152660030835945}
     - target: {fileID: 6176222995106504276, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
       propertyPath: m_text
       value: AUTOMATION
@@ -62176,6 +62233,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b4796702ddb1fc74ea0dcf629d41f1f8, type: 2}
   - {fileID: 11400000, guid: ccd9d7bc941124b4999665493f82f89a, type: 2}
   - {fileID: 11400000, guid: 3159ea934ad18a64783fa5bdfcb8dba7, type: 2}
+  - {fileID: 11400000, guid: 42ca6c195a465b446a832aa30de62e20, type: 2}
+  - {fileID: 11400000, guid: 7a38ad777dafaed4ba71dd3e4368be6c, type: 2}
   upgradeSlotPrefab: {fileID: 4276085412943376783, guid: 9475455c3251a2f45a82cfc6c70b9de3, type: 3}
   upgradeContainer: {fileID: 1200594194}
   toolsButton: {fileID: 713411240059175745}
@@ -72340,12 +72399,60 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2744056973241098178, guid: 2970aa4eefa668c4f84c9b9864eb4833, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1815251026}
+    - targetCorrespondingSourceObject: {fileID: 2744056973241098178, guid: 2970aa4eefa668c4f84c9b9864eb4833, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8258152660030835945}
+    - targetCorrespondingSourceObject: {fileID: 2744056973241098178, guid: 2970aa4eefa668c4f84c9b9864eb4833, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8258152660030835947}
   m_SourcePrefab: {fileID: 100100000, guid: 2970aa4eefa668c4f84c9b9864eb4833, type: 3}
 --- !u!4 &8258152660030835944 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7608336895393703225, guid: 2970aa4eefa668c4f84c9b9864eb4833, type: 3}
   m_PrefabInstance: {fileID: 8258152660030835943}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8258152660030835945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427809055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a81835ded2ffa48a4cc47f395b692b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerItemDropper
+  dropDistance: 1.2
+  dropHeight: 0.5
+  dropCheckRadius: 0.3
+  dropForce: 0.5
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  positionToCheckArray:
+  - {x: 0, y: 0, z: 1}
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: 0, z: 0}
+  - {x: 0, y: 0, z: -1}
+  - {x: 0, y: 1, z: 0}
+  playerRigidbody: {fileID: 1412238255}
+  playerCamera: {fileID: 4234620317197216665}
+--- !u!114 &8258152660030835947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427809055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af371ac6e7b3e084b83455921d285cb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerItemReceiver
+  playerInventory: {fileID: 1815251017}
+  equipmentInventory: {fileID: 1815251023}
+  playerItemDropper: {fileID: 8258152660030835945}
 --- !u!1 &8539149045726826778
 GameObject:
   m_ObjectHideFlags: 0

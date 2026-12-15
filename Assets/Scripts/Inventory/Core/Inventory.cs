@@ -353,8 +353,6 @@ public class Inventory
         return TransferItem(fromIndex, this, toIndex);
     }
 
-
-
     public int GetItemAmount(ItemData data)
     {
 
@@ -365,5 +363,38 @@ public class Inventory
 
         return slots.Where(x => x.ItemData == data && !x.IsEmpty).Sum(x=> x.CurrentAmount);
     }
+    public int GetAvailableCapacity(ItemData item)
+    {
 
+        if (!CanAcceptItem(item))
+        {
+            return 0;
+        }
+
+        var availableCapacity = 0;
+
+       
+
+        foreach (var slot in Slots)
+        {
+            if (slot.IsEmpty)
+            {
+                availableCapacity += item.MaxStack;
+
+                continue;
+            }
+            else if (slot.ItemData == item)
+            {
+                availableCapacity = availableCapacity + (item.MaxStack - slot.CurrentAmount);
+
+            }
+
+        }
+        if (equipmentOnly)
+        {
+            return Mathf.Min(availableCapacity, 1);
+        }
+
+        return availableCapacity;
+    }
 }

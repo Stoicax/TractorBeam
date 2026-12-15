@@ -5,8 +5,7 @@ using UnityEngine.UI;
 public class InventoryDragController : MonoBehaviour
 {
     [SerializeField] private Image dragIcon;
-    [SerializeField] private Transform dropPoint;
-    [SerializeField] private float dropForce = 2f;
+    [SerializeField] private PlayerItemDropper playerItemDropper;
 
     private InventoryUI sourceInventory;
     private int sourceIndex = -1;
@@ -122,57 +121,13 @@ public class InventoryDragController : MonoBehaviour
         var data = slot.ItemData;
         int amount = slot.CurrentAmount;
 
-        if (data.Prefab == null || dropPoint == null)
-            return;
+        int remaining = playerItemDropper.DropItem(data, amount);
+        int droppedAmount = amount - remaining;
 
-        if (data is not MaterialsItemData && data is not EquipmentData)
-            return;
-
-        // El equipamiento no debe ser apilable.
-        if (data is EquipmentData && amount != 1)
-            return;
-
-        var spawnedItem = Instantiate(
-            data.Prefab,
-            dropPoint.position,
-            Quaternion.identity);
-
-        bool initialized = false;
-
-        if (data is MaterialsItemData materialData)
+        if (droppedAmount > 0)
         {
-            if (spawnedItem.TryGetComponent<MaterialItem>(out var material))
-            {
-                material.Initialize(materialData, amount);
-                initialized = true;
-            }
-        }
-        else if (data is EquipmentData equipmentData)
-        {
-            if (spawnedItem.TryGetComponent<EquipmentWorldItem>(out var equipment))
-            {
-                equipment.Initialize(equipmentData);
-                initialized = true;
-            }
+            inventory.RemoveItemAt(slotIndex, droppedAmount);
         }
 
-        if (!initialized)
-        {
-            Destroy(spawnedItem);
-            Debug.LogWarning($"Invalid world prefab: {data.name}");
-            return;
-        }
-
-        inventory.RemoveItemAt(slotIndex, amount);
-
-        var rb = spawnedItem.GetComponent<Rigidbody>();
-
-        if (rb != null)
-        {
-            Vector3 direction = Random.insideUnitSphere;
-            direction.y = Mathf.Abs(direction.y);
-
-            rb.AddForce(direction * dropForce, ForceMode.Impulse);
-        }
     }
 }

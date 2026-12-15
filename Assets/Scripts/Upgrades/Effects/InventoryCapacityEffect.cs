@@ -15,13 +15,15 @@ public class InventoryCapacityEffect : UpgradeEffect
         return true;
     }
 
-    public override void Apply(UpgradeContext context)
+    public override bool Apply(UpgradeContext context)
     {
         if (!CanApply(context))
-            return;
+            return false;
 
 
         context.PlayerInventory.IncreaseCapacity(extraSlots);
+
+        return true;
 
     }
 }

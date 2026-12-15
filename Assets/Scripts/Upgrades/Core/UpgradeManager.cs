@@ -15,6 +15,8 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private PlayerWallet playerWallet;
     [SerializeField] private ToolStatsManager toolStatsManager;
+    [SerializeField] private ToolUnlockManager toolUnlockManager;
+    [SerializeField] private PlayerItemReceiver playerItemReceiver;
 
     private void Start()
     {
@@ -26,7 +28,7 @@ public class UpgradeManager : MonoBehaviour
 
     public void Initialize(Inventory playerInventory, PlayerWallet playerWallet)
     {
-        context = new UpgradeContext(playerInventory, toolStatsManager);
+        context = new UpgradeContext(playerInventory, toolStatsManager, toolUnlockManager,playerItemReceiver);
         wallet = playerWallet;
     }
 
@@ -193,6 +195,22 @@ public class UpgradeManager : MonoBehaviour
         return true;
     }
 
+    private void RefundPurchase(UpgradeLevelData level)
+    {
+        wallet.AddCredits(level.CreditCost);
+        foreach (var req in level.Requirements)
+        {
+           
+           var remaining = context.PlayerInventory.AddItem(req.Item, req.Amount);
+
+            if(remaining > 0)
+            {
+                Debug.LogError($"Could not refund {remaining} units of {req.Item.name}");
+
+            }
+        }
+       
+    }
 
     public bool TryPurchase(UpgradeData upgrade)
     {
@@ -205,10 +223,13 @@ public class UpgradeManager : MonoBehaviour
         var next = GetNextLevelData(upgrade);
         var current = GetCurrentLevel(upgrade);
 
+
+
         if (!wallet.TrySpendCredits(next.CreditCost))
         {
             return false;
         }
+
 
 
         foreach (var item in next.Requirements)
@@ -220,7 +241,11 @@ public class UpgradeManager : MonoBehaviour
         foreach (var effect in next.Effects )
         {
 
-            effect.Apply(context);
+            if (!effect.Apply(context))
+            {
+                RefundPurchase(next);
+                return false;
+            }
         }
 
         acquiredLevels[upgrade] = current + 1;

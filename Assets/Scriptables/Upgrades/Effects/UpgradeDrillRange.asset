@@ -22,7 +22,9 @@ MonoBehaviour:
     requirements:
     - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
       amount: 5
-    prerequisites: []
+    prerequisites:
+    - upgrade: {fileID: 11400000, guid: 42ca6c195a465b446a832aa30de62e20, type: 2}
+      requiredLevel: 1
     effects:
     - {fileID: 11400000, guid: 9108929831f858f45b117cfcc31bbb5c, type: 2}
   - creditCost: 250

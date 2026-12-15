@@ -18,13 +18,17 @@ public class DamageUpgradeEffect : UpgradeEffect
 
     }
 
-    public override void Apply(UpgradeContext context)
+    public override bool Apply(UpgradeContext context)
     {
         if (CanApply(context))
         {
             var tool = context.ToolStatsManager;
 
             tool.AddDamage(toolType, bonusDamage);
+
+            return true;
         }
+
+        return false;
     }
 }

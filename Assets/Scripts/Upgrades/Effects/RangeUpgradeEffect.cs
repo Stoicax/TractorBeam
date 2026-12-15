@@ -17,13 +17,16 @@ public class RangeUpgradeEffect : UpgradeEffect
 
     }
 
-    public override void Apply(UpgradeContext context)
+    public override bool Apply(UpgradeContext context)
     {
         if (CanApply(context))
         {
             var tool = context.ToolStatsManager;
 
             tool.AddRange(toolType, bonusRange);
+            return true;
         }
+
+        return false;
     }
 }
