@@ -20,3 +20,13 @@ public enum UpgradeCategory
     Automation,
     Facilities
 }
+
+
+public enum LocationType
+{
+    Empty,
+    Merchant,
+    Salvage
+
+
+}

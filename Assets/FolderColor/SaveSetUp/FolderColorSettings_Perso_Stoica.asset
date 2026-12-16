@@ -140,4 +140,24 @@ MonoBehaviour:
     IconColor: {r: 0.84400004, g: 0.23378797, b: 0.7526702, a: 1}
     HighlightName: 1
     HighlightChildren: 1
+  - Guid: 8a122ae84fb22de408a52d3b934a2395
+    IconPath: FileFolder.png
+    IconColor: {r: 1, g: 0.227, b: 0.227, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 629cd640c3e2c53449604c1481c464a9
+    IconPath: FileFolder.png
+    IconColor: {r: 1, g: 0.227, b: 0.227, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 42649711488fbf94d9fd5e87a245adfa
+    IconPath: FileFolder.png
+    IconColor: {r: 1, g: 0.227, b: 0.227, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: cd61abf6be08e6d41bc8485cf273df91
+    IconPath: FileFolder.png
+    IconColor: {r: 1, g: 0.227, b: 0.227, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
   Entries: []

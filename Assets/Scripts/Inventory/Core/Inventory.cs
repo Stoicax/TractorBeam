@@ -183,7 +183,6 @@ public class Inventory
 
         return resto;
     }
-
     public bool CanAcceptItem(ItemData data, bool checkDuplicate = true)
     {
      
@@ -313,7 +312,6 @@ public class Inventory
         return true;
     }
 
-  
     public bool TransferAllOfType(ItemData data, Inventory targetInventory)
     {
         if (data == null || targetInventory == null || targetInventory == this)

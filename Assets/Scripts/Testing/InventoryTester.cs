@@ -12,7 +12,7 @@ public class InventoryTester : MonoBehaviour
     [SerializeField] private int slotsToAdd = 4;
     [SerializeField] private int slotIndex;
 
-
+    [FoldoutGroup("Inventory")]
     [Button("Add Test Tool")]
     private void AddTestTool()
     {
@@ -26,6 +26,7 @@ public class InventoryTester : MonoBehaviour
         else
             Debug.LogWarning("Inventory is full");
     }
+    [FoldoutGroup("Inventory")]
     [Button]
     private void AddTestItem()
     {
@@ -35,7 +36,7 @@ public class InventoryTester : MonoBehaviour
 
         inventoryUI.Refresh();
     }
-
+    [FoldoutGroup("Inventory")]
     [Button]
     private void RemoveTestItem()
     {
@@ -45,7 +46,7 @@ public class InventoryTester : MonoBehaviour
 
         inventoryUI.Refresh();
     }
-
+    [FoldoutGroup("Inventory")]
     [Button]
     private void RemoveFromSlot()
     {
@@ -55,7 +56,7 @@ public class InventoryTester : MonoBehaviour
 
         inventoryUI.Refresh();
     }
-
+    [FoldoutGroup("Inventory")]
     [Button]
     private void IncreaseCapacity()
     {
@@ -65,12 +66,72 @@ public class InventoryTester : MonoBehaviour
 
         inventoryUI.Refresh();
     }
-
+    [FoldoutGroup("Inventory")]
     [Button]
     private void CheckItemAmount()
     {
         int total = playerInventory.Inventory.GetItemAmount(testItem);
 
         Debug.Log($"Cantidad total: {total}");
+    }
+
+
+    [Title("Navigation Testing")]
+    [SerializeField] private NavigationManager navigationManager;
+    [SerializeField] private Vector2Int testCoordinates;
+    [FoldoutGroup("Navigation")]
+    [Button]
+    private void InitializeMap()
+    {
+        navigationManager.Initialize();
+        Debug.Log($"Map initialized: {navigationManager.MapPoint.Count} locations");
+    }
+    [FoldoutGroup("Navigation")]
+    [Button]
+    private void TestGetLocation()
+    {
+        LocationData location = navigationManager.GetLocation(testCoordinates);
+
+        if (location == null)
+        {
+            Debug.LogWarning("Invalid location");
+            return;
+        }
+
+        Debug.Log($"Name: {location.LocationName} | " +
+                  $"Coordinates: {location.Coordinates} | " +
+                  $"Type: {location.LocationType}");
+    }
+    [FoldoutGroup("Navigation")]
+    [Button]
+    private void TestCanTravel()
+    {
+        Debug.Log($"Can travel: {navigationManager.CanTravel(testCoordinates)}");
+    }
+    [FoldoutGroup("Navigation")]
+    [Button]
+    private void TestTravel()
+    {
+        bool success = navigationManager.TryTravel(testCoordinates);
+
+        Debug.Log($"Travel successful: {success} | " +
+                  $"Current position: {navigationManager.CurrentPosition}");
+    }
+
+    [FoldoutGroup("Navigation")]
+    [Button]
+    private void PrintMap()
+    {
+        foreach (LocationData location in navigationManager.MapPoint)
+        {
+            Debug.Log($"{location.Coordinates} | " +
+                      $"{location.LocationName} | " +
+                      $"{location.LocationType}");
+        }
+    }
+    [FoldoutGroup("Navigation"), Button]
+    private void GenerateInitialLocations()
+    {
+        navigationManager.GenerateInitialLocations();
     }
 }
