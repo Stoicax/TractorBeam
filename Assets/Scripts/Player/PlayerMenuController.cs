@@ -14,6 +14,10 @@ public class PlayerMenuController : MonoBehaviour
     [SerializeField] private GameObject upgradeMenu;
     [SerializeField] private UpgradeUI upgradeUI;
 
+    [Header("Navigation")]
+    [SerializeField] private GameObject navigationMenu;
+    [SerializeField] private NavigationUI navigationUI;
+
     private bool isMenuOpen;
 
     public bool IsMenuOpen => isMenuOpen;
@@ -72,7 +76,9 @@ public class PlayerMenuController : MonoBehaviour
         upgradeMenu.SetActive(false);
 
         isMenuOpen = false;
-       
+
+        navigationUI.Unbind();
+        navigationMenu.SetActive(false);
 
         dragController.EndDrag();
         playerInput.SwitchCurrentActionMap("Player");
@@ -134,5 +140,22 @@ public class PlayerMenuController : MonoBehaviour
         EnableMenu();
 
     }
-   
+
+    public void OpenNavigationMenu(NavigationTerminal terminal)
+    {
+        if(terminal == null || navigationMenu == null)
+        {
+            return;
+        }
+
+        CloseMenu();
+
+        navigationMenu.SetActive(true);
+
+        navigationUI.Bind(terminal.NavigationManager);
+
+        EnableMenu();
+    }
+
+
 }

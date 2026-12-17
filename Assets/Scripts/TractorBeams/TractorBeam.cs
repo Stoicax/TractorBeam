@@ -10,7 +10,9 @@ public class TractorBeam : MonoBehaviour
     [SerializeField] float extractionSpeedMultiplier = 1;
 
     [SerializeField] private ScrapPlatform platform;
-    [SerializeField] private List<ScrapItemData> availableItems = new();
+   
+
+    [SerializeField] private NavigationManager navigationManager;
 
     [SerializeField] private int itemsPerExtraction =3;
 
@@ -66,19 +68,24 @@ public class TractorBeam : MonoBehaviour
     {
         var maxSpawnItems = Mathf.Min(itemsPerExtraction, platform.AvailableSpace);
 
-        if( maxSpawnItems > 0)
-        {
+
+     
 
             for (int i = 0; i < maxSpawnItems; i++)
             {
-                var r = UnityEngine.Random.Range(0, availableItems.Count);
+               if(!navigationManager.TryExtractScrap(out var scrap, out var  sourceReserve))
+                {
+                    break;
+                }
 
+               if(!platform.SpawnItem(scrap))
+                {
+                    navigationManager.ReturnScrap( sourceReserve, scrap);
+                    break;
+                }
 
-                platform.SpawnItem(availableItems[r]);
-                Debug.Log("Complete");
             }
-            
-        }
+
 
 
         remainingExtractionTime += extractionDuration;
@@ -88,13 +95,13 @@ public class TractorBeam : MonoBehaviour
 
     public bool CanExtract()
     {
-        if (platform == null || !platform.HasAvailableSpace() || availableItems.Count == 0 || itemsPerExtraction <=0)
+        if (platform == null ||navigationManager == null|| !platform.HasAvailableSpace() ||  itemsPerExtraction <=0)
             return false;
 
 
         //check del grid
 
-        return true;
+        return navigationManager.CanExtractScrap();
     }
 
     public void SetSpeedExtractionMultiplier(float multiplier)

@@ -1,16 +1,211 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using static System.Net.Mime.MediaTypeNames;
 
 public class NavigationUI : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("Map")]
+    [SerializeField] private LocationSlotUI locationSlotPrefab;
+    [SerializeField] private Transform mapContainer;
+
+    [Header("Destination Information")]
+    [SerializeField] private TMP_Text locationNameText;
+    [SerializeField] private TMP_Text locationTypeText;
+    [SerializeField] private Button travelButton;
+
+    [SerializeField] private TMP_Text remainingScrapLabel;
+    [SerializeField] private TMP_Text remainingScrapText;
+
+    private NavigationManager navigationManager;
+
+    private Vector2Int? selectedPosition;
+
+    private readonly List<LocationSlotUI> locationSlots = new();
+    private void Awake()
     {
-        
+        travelButton.onClick.AddListener(Travel);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDestroy()
     {
-        
+        travelButton.onClick.RemoveListener(Travel);
+        Unbind();
     }
+    public void Bind(NavigationManager manager) {
+
+        if (manager == null)
+            return;
+        Unbind();
+
+        navigationManager = manager;
+
+        manager.OnNavigationChange += Refresh;
+
+        selectedPosition = navigationManager.CurrentPosition;
+
+        GenerateSlots();
+        Refresh();
+    }
+
+    public void Unbind() {
+
+        if (navigationManager != null)
+            navigationManager.OnNavigationChange -= Refresh;
+
+
+        ClearSlots();
+        navigationManager = null;
+        selectedPosition = null;
+    }
+
+    private void GenerateSlots() {
+
+        ClearSlots();
+
+        if (navigationManager == null)
+            return;
+
+        foreach (var point in navigationManager.MapPoint)
+        {
+            if (point == null)
+                continue;
+
+            var insPre = Instantiate(locationSlotPrefab, mapContainer);
+
+            insPre.Bind(point);
+
+            insPre.OnLocationSelected += SelectLocation;
+
+            locationSlots.Add(insPre);
+        }
+
+    }
+
+    private void ClearSlots() {
+
+        foreach (var point in locationSlots)
+        {
+            if (point == null)
+                continue;
+
+            point.OnLocationSelected -= SelectLocation;
+
+            point.gameObject.SetActive(false);
+            Destroy(point.gameObject);
+        }
+
+
+        locationSlots.Clear();
+    }
+
+    private void SelectLocation(Vector2Int coordinates) {
+
+        if (navigationManager == null)
+            return;
+
+
+        var pos = navigationManager.GetLocation(coordinates);
+
+        if (pos == null)
+            return;
+
+        selectedPosition = coordinates;
+
+        Refresh();
+
+    }
+
+    private void Refresh() {
+
+        if (navigationManager == null)
+            return;
+
+        RefreshSlots();
+        RefreshDestination();
+
+    }
+
+    private void RefreshSlots() {
+
+      
+        foreach (var location in locationSlots)
+        {
+            if (location == null || location.Location == null)
+                continue;
+
+            var data = location.Location;
+            var getData = navigationManager.GetLocation(data.Coordinates);
+
+            if (getData == null)
+                continue;
+
+            location.Bind(getData);
+
+            location.SetSelected(getData.Coordinates == selectedPosition);
+
+            location.SetCurrent(getData.Coordinates == navigationManager.CurrentPosition);
+
+
+        }
+
+    }
+
+    private void RefreshDestination() {
+      
+        if (navigationManager == null || selectedPosition == null)
+        {
+            locationNameText.text = "";
+            locationTypeText.text = "";
+
+            travelButton.interactable = false;
+            remainingScrapLabel.gameObject.SetActive(false);
+            remainingScrapText.text = "";
+            return;
+
+        }
+
+        var data = navigationManager.GetLocation((Vector2Int)selectedPosition);
+
+        if(data == null  )
+        {
+            locationNameText.text = "";
+            locationTypeText.text = "";
+
+            travelButton.interactable = false;
+            remainingScrapLabel.gameObject.SetActive(false);
+            remainingScrapText.text = "";
+            return;
+        }
+
+        if(data.Reserve == null)
+        {
+            remainingScrapLabel.gameObject.SetActive(false);
+            remainingScrapText.text = "";
+        }
+        else
+        {
+            remainingScrapLabel.gameObject.SetActive(true);
+            remainingScrapText.text = data.Reserve.GetTotalAmount().ToString() ;
+        }
+
+            locationNameText.text = data.LocationName;
+        locationTypeText.text = data.LocationType.ToString();
+        travelButton.interactable = navigationManager.CanTravel(selectedPosition.Value);
+
+    }
+
+
+    private void Travel()
+    {
+
+        if (navigationManager == null || selectedPosition == null)
+        {
+            return;
+        }
+
+        navigationManager.TryTravel((Vector2Int)selectedPosition);
+    }
+
 }

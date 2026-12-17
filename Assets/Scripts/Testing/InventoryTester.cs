@@ -118,15 +118,16 @@ public class InventoryTester : MonoBehaviour
                   $"Current position: {navigationManager.CurrentPosition}");
     }
 
-    [FoldoutGroup("Navigation")]
-    [Button]
+   
+    [FoldoutGroup("Navigation"), Button]
     private void PrintMap()
     {
         foreach (LocationData location in navigationManager.MapPoint)
         {
             Debug.Log($"{location.Coordinates} | " +
                       $"{location.LocationName} | " +
-                      $"{location.LocationType}");
+                      $"{location.LocationType} | " +
+                      $"Scrap: {location.Reserve?.GetTotalAmount() ?? 0}");
         }
     }
     [FoldoutGroup("Navigation"), Button]
@@ -134,4 +135,63 @@ public class InventoryTester : MonoBehaviour
     {
         navigationManager.GenerateInitialLocations();
     }
+
+    [FoldoutGroup("Navigation"), Button]
+    private void TestCurrentReserve()
+    {
+        var location = navigationManager.GetLocation(
+            navigationManager.CurrentPosition);
+
+        if (location == null || location.Reserve == null)
+        {
+            Debug.LogWarning("No salvage reserve in current location");
+            return;
+        }
+
+        Debug.Log($"{location.LocationName} | " +
+                  $"Position: {location.Coordinates} | " +
+                  $"Remaining scrap: {location.Reserve.GetTotalAmount()} | " +
+                  $"Depleted: {location.Reserve.IsDepleted}");
+    }
+
+    [FoldoutGroup("Navigation"), Button]
+    private void TestExtractScrap()
+    {
+        if (navigationManager.TryExtractScrap(out var scrap, out _))
+        {
+            Debug.Log($"Extracted: {scrap.name}");
+        }
+        else
+        {
+            Debug.LogWarning("Cannot extract scrap");
+        }
+
+        TestCurrentReserve();
+    }
+
+    [FoldoutGroup("Navigation"), Button]
+    private void TestDepleteReserve()
+    {
+        var location = navigationManager.GetLocation(
+            navigationManager.CurrentPosition);
+
+        if (location == null || location.Reserve == null)
+            return;
+
+        int initialAmount = location.Reserve.GetTotalAmount();
+        int extracted = 0;
+
+        for (int i = 0; i < initialAmount; i++)
+        {
+            if (!navigationManager.TryExtractScrap(out var scrap,out _))
+                break;
+
+            extracted++;
+        }
+
+        Debug.Log($"Extracted pieces: {extracted}");
+
+        TestCurrentReserve();
+    }
+
 }

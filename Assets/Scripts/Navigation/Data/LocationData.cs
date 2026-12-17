@@ -8,8 +8,10 @@ public class LocationData
     [SerializeField] private string locationName;
     [SerializeField] private Vector2Int coordinates;
     [SerializeField] private LocationType locationType;
+    [SerializeField] private readonly SalvageReserve salvageReserve;
 
-   
+    public SalvageReserve Reserve => salvageReserve;
+
     public string LocationName  => locationName;
     public Vector2Int Coordinates => coordinates; 
     public LocationType LocationType  => locationType; 
@@ -20,6 +22,11 @@ public class LocationData
         this.locationName = locationName;
         this.coordinates = coordinates;
         this.locationType = locationType;
+
+        if(locationType == LocationType.Salvage)
+        {
+            salvageReserve = new();
+        }
     }
 
 }

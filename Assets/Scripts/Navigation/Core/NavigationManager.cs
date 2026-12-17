@@ -14,14 +14,44 @@ public class NavigationManager : MonoBehaviour
     [SerializeField] private Vector2Int currentPosition;
     [SerializeField] private List<LocationData> mapPoint = new();
 
+    [Header("Salvage Generation")]
+    [SerializeField] private List<ScrapItemData> salvageCatalog = new();
+
+    [SerializeField, Min(1)] private int minScrapAmount = 10;
+    [SerializeField, Min(1)] private int maxScrapAmount = 25;
+
+    [Header("Dynamic Navigation")]
+    [SerializeField, Min(1)] private int maxSalvageLocations = 5;
+    [SerializeField, Min(1f)] private float salvageSpawnInterval = 30f;
+
+    private float remainingSpawnTime;
+
     public Vector2Int CurrentPosition => currentPosition;
     public IReadOnlyList<LocationData> MapPoint => mapPoint;
 
     public int Capacity => width * height;
     public event Action OnNavigationChange;
 
+    private void Awake()
+    {
+        Initialize();
+        GenerateInitialLocations();
 
-    
+        remainingSpawnTime = salvageSpawnInterval;
+    }
+
+
+    private void Update()
+    {
+        remainingSpawnTime -= Time.deltaTime;
+        if(remainingSpawnTime > 0)
+        {
+            return;
+        }
+
+        TryGenerateSalvageLocation();
+        remainingSpawnTime = salvageSpawnInterval;
+    }
     public void Initialize()
     {
         if (mapPoint.Count >= Capacity)
@@ -84,7 +114,16 @@ public class NavigationManager : MonoBehaviour
         if (!CanTravel(destination))
             return false;
 
+        var lastPosition = currentPosition;
         currentPosition = destination;
+
+        var lastLocation = GetLocation(lastPosition);
+
+        if (lastLocation != null && lastLocation.LocationType == LocationType.Salvage &&  lastLocation.Reserve != null && lastLocation.Reserve.IsDepleted)
+        {
+            if (SetLocation(lastPosition, "Empty Space", LocationType.Empty))
+                return true;
+        }
 
         OnNavigationChange?.Invoke();
 
@@ -103,6 +142,11 @@ public class NavigationManager : MonoBehaviour
         int index = coordinates.y * width + coordinates.x;
 
         mapPoint[index] = new(locationName, coordinates, locationType);
+
+        if (mapPoint[index].LocationType== LocationType.Salvage)
+        {
+            PopulateSalvageReserve(mapPoint[index].Reserve);
+        }
 
         OnNavigationChange?.Invoke();
 
@@ -157,10 +201,106 @@ public class NavigationManager : MonoBehaviour
 
         for (int i = 0; i < initialSalvageCount; i++)
         {
-            if (!GenerateLocation("Salvage", LocationType.Salvage))
+            if (!TryGenerateSalvageLocation())
                 return;
         }
       
        
     }
+
+
+    private void PopulateSalvageReserve(SalvageReserve reserve)
+    {
+        if (reserve == null || salvageCatalog.Count <=0|| maxScrapAmount <minScrapAmount)
+            return;
+
+        var randomNumber = UnityEngine.Random.Range(minScrapAmount, maxScrapAmount+1);
+      
+
+        for (int i = 0; i < randomNumber; i++)
+        {
+            var randomIndex = UnityEngine.Random.Range(0, salvageCatalog.Count);
+
+            reserve.AddScrap(salvageCatalog[randomIndex],1);
+            
+        }
+
+
+
+    }
+
+
+    public bool TryExtractScrap( out ScrapItemData scrap, out SalvageReserve sourceReserve)
+    { 
+        scrap = null;
+        sourceReserve = null;
+
+        var location = GetLocation(currentPosition);
+
+        if (location == null || location.LocationType != LocationType.Salvage || location.Reserve == null)
+            return false;
+
+
+        if(location.Reserve.TryExtractScrap(out scrap))
+        {
+            sourceReserve = location.Reserve;
+            OnNavigationChange?.Invoke();
+            return true;
+
+        }
+
+
+
+        return false;
+
+
+    }
+
+    public bool CanExtractScrap()
+    {
+        var location = GetLocation(currentPosition);
+        if (location == null || location.LocationType != LocationType.Salvage || location.Reserve == null)
+            return false;
+
+        return !location.Reserve.IsDepleted;
+    }
+
+    public void ReturnScrap(SalvageReserve sourceReserve, ScrapItemData scrap)
+    {
+        if (sourceReserve == null || scrap == null)
+            return;
+        sourceReserve.AddScrap(scrap, 1);
+
+        OnNavigationChange?.Invoke();
+
+    }
+
+
+    public int GetLocationCount(LocationType type)
+    {
+
+        var total = 0;
+
+        foreach (var point in mapPoint)
+        {
+            if (point.LocationType == type)
+                total++;
+
+        }
+        return total;
+    }
+
+    public bool TryGenerateSalvageLocation()
+    {
+        var total = GetLocationCount(LocationType.Salvage);
+
+        if(total >= maxSalvageLocations)
+        {
+            return false;
+        }
+
+        return GenerateLocation("Salvage", LocationType.Salvage);
+
+    }
+
 }
