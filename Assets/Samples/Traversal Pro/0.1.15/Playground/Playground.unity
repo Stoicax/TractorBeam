@@ -51929,6 +51929,10 @@ MonoBehaviour:
   slotIndex: 0
   navigationManager: {fileID: 354363969}
   testCoordinates: {x: 0, y: 0}
+  sellingStation: {fileID: 0}
+  wallet: {fileID: 0}
+  itemReceiver: {fileID: 0}
+  shopOfferIndex: 0
 --- !u!4 &1793978369
 Transform:
   m_ObjectHideFlags: 0
@@ -61616,7 +61620,7 @@ PrefabInstance:
       objectReference: {fileID: 1815251020}
     - target: {fileID: 8032989411362696550, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8743435608174069412, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
       propertyPath: m_Name
