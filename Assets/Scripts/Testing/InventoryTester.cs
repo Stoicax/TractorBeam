@@ -194,4 +194,111 @@ public class InventoryTester : MonoBehaviour
         TestCurrentReserve();
     }
 
+    [SerializeField] private SellingStation sellingStation;
+    [SerializeField] private PlayerWallet wallet;
+    [SerializeField] private PlayerItemReceiver itemReceiver;
+    [SerializeField] private int shopOfferIndex;
+
+    private MerchantOffer testOffer;
+
+    [FoldoutGroup("Merchant"), Button]
+    private void PrintMerchantStock()
+    {
+        var location = navigationManager.GetLocation(
+            navigationManager.CurrentPosition);
+
+        if (location == null || location.Stock == null)
+        {
+            Debug.LogWarning("No merchant in current location");
+            return;
+        }
+
+        foreach (var offer in location.Stock.Offers)
+        {
+            Debug.Log($"{offer.Product.Item.name} | " +
+                      $"Price: {offer.Product.BuyPrice} CR | " +
+                      $"Stock: {offer.CurrentStock}");
+        }
+    }
+
+    [FoldoutGroup("Merchant"), Button]
+    private void TestRemoveMerchantStock()
+    {
+        var location = navigationManager.GetLocation(
+            navigationManager.CurrentPosition);
+
+        if (location?.Stock == null || location.Stock.Offers.Count == 0)
+            return;
+
+        var offer = location.Stock.Offers[0];
+
+        int before = offer.CurrentStock;
+
+        bool success = offer.TryRemoveStock(amount);
+
+        Debug.Log($"{offer.Product.Item.name} | " +
+                  $"Success: {success} | " +
+                  $"Before: {before} | " +
+                  $"After: {offer.CurrentStock}");
+    }
+    [FoldoutGroup("Merchant"), Button]
+    private void TestRestoreMerchantStock()
+    {
+        var location = navigationManager.GetLocation(
+            navigationManager.CurrentPosition);
+
+        if (location?.Stock == null || location.Stock.Offers.Count == 0)
+            return;
+
+        var offer = location.Stock.Offers[0];
+
+        offer.RestoreStock(amount);
+
+        Debug.Log($"{offer.Product.Item.name} | " +
+                  $"Stock: {offer.CurrentStock}");
+    }
+
+    [FoldoutGroup("Merchant"), Button]
+    private void SelectTestOffer()
+    {
+        testOffer = null;
+
+        var stock = sellingStation.GetCurrentMerchantStock();
+
+        if (stock == null ||
+            shopOfferIndex < 0 ||
+            shopOfferIndex >= stock.Offers.Count)
+        {
+            Debug.LogWarning("Invalid merchant offer");
+            return;
+        }
+
+        testOffer = stock.Offers[shopOfferIndex];
+
+        Debug.Log($"Selected: {testOffer.Product.Item.name} | " +
+                  $"Price: {testOffer.Product.BuyPrice} CR | " +
+                  $"Stock: {testOffer.CurrentStock}");
+    }
+
+    [FoldoutGroup("Merchant"), Button]
+    private void TestPurchase()
+    {
+        if (testOffer == null)
+            return;
+
+        int previousCredits = wallet.Credits;
+        int previousStock = testOffer.CurrentStock;
+
+        bool success = sellingStation.TryPurchase(
+            testOffer,
+            amount,
+            wallet,
+            itemReceiver,
+            out int purchasedAmount);
+
+        Debug.Log($"Success: {success} | " +
+                  $"Purchased: {purchasedAmount} | " +
+                  $"Credits: {previousCredits} -> {wallet.Credits} | " +
+                  $"Stock: {previousStock} -> {testOffer.CurrentStock}");
+    }
 }

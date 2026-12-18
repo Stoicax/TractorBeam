@@ -160,4 +160,14 @@ MonoBehaviour:
     IconColor: {r: 1, g: 0.227, b: 0.227, a: 1}
     HighlightName: 1
     HighlightChildren: 1
+  - Guid: 41589fae9f0686143bed676ee0752707
+    IconPath: PackageFolder.png
+    IconColor: {r: 0.766, g: 0.66936755, b: 0.15779597, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
+  - Guid: 769bdd8be95a95842a9b26c20ef94735
+    IconPath: PackageFolder.png
+    IconColor: {r: 0.766, g: 0.66936755, b: 0.15779597, a: 1}
+    HighlightName: 1
+    HighlightChildren: 1
   Entries: []

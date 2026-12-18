@@ -8,6 +8,7 @@ public class SellingUI : MonoBehaviour
     [SerializeField] private TMP_Text totalValueText;
     [SerializeField] private TMP_Text creditsText;
     [SerializeField] private Button sellButton;
+    [SerializeField] private TMP_Text sellButtonText;
 
     private SellingStation currentStation;
     private PlayerWallet currentWallet;
@@ -73,7 +74,16 @@ public class SellingUI : MonoBehaviour
         totalValueText.text = $"{total} CR";
         creditsText.text = $"{currentWallet.Credits} CR";
 
-        sellButton.interactable = total > 0;
+        sellButton.interactable = total > 0 && currentStation.CanTrade() ;
+
+        if (currentStation.CanTrade())
+        {
+            sellButtonText.text = "SELL ALL";
+        }
+        else
+        {
+            sellButtonText.text = "NO MERCHANT IN RANGE";
+        }
 
     }
 

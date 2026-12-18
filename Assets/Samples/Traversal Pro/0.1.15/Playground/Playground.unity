@@ -8074,6 +8074,7 @@ MonoBehaviour:
     capacity: 10
     slots: []
     equipmentOnly: 0
+  navigationManager: {fileID: 354363969}
 --- !u!65 &284694777
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10347,6 +10348,14 @@ MonoBehaviour:
   maxScrapAmount: 3
   maxSalvageLocations: 5
   salvageSpawnInterval: 5
+  shopCatalog:
+  - {fileID: 11400000, guid: 3fd639704899dd646a61156345c37ec1, type: 2}
+  - {fileID: 11400000, guid: 0254bd6e7e83c4849b0140a0f903b466, type: 2}
+  - {fileID: 11400000, guid: 1ed135a0f6d2a544ebfa8118fae73f28, type: 2}
+  - {fileID: 11400000, guid: b2075930929e8c844bdfa9702ae6e781, type: 2}
+  - {fileID: 11400000, guid: 0d9b9c75b4c934b43bb9b396e7624180, type: 2}
+  - {fileID: 11400000, guid: a7adb52e34f617d49ba8ed4a5062d478, type: 2}
+  maxMerchantOffers: 5
 --- !u!1001 &354680591
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22082,6 +22091,7 @@ MonoBehaviour:
     capacity: 10
     slots: []
     equipmentOnly: 0
+  navigationManager: {fileID: 354363969}
 --- !u!65 &771144000
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -61472,6 +61482,10 @@ PrefabInstance:
       propertyPath: playerInventory
       value: 
       objectReference: {fileID: 1815251017}
+    - target: {fileID: 4059010977912824021, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
+      propertyPath: sellButtonText
+      value: 
+      objectReference: {fileID: 713411240059175740}
     - target: {fileID: 5457149359762900430, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
       propertyPath: playerEquipment
       value: 
@@ -61622,6 +61636,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 963390899}
   m_SourcePrefab: {fileID: 100100000, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
+--- !u!114 &713411240059175740 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3149368673688288766, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
+  m_PrefabInstance: {fileID: 713411240059175739}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &713411240059175746 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3000303444551728792, guid: 82b3ddba6bab008458e23059093267d1, type: 3}

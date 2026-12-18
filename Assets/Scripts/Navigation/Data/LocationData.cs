@@ -10,6 +10,9 @@ public class LocationData
     [SerializeField] private LocationType locationType;
     [SerializeField] private readonly SalvageReserve salvageReserve;
 
+    private readonly MerchantStock merchantStock;
+
+    public MerchantStock Stock => merchantStock;
     public SalvageReserve Reserve => salvageReserve;
 
     public string LocationName  => locationName;
@@ -26,6 +29,11 @@ public class LocationData
         if(locationType == LocationType.Salvage)
         {
             salvageReserve = new();
+        }
+
+        if(locationType == LocationType.Merchant)
+        {
+            merchantStock = new();
         }
     }
 

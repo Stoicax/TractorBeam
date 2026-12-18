@@ -24,6 +24,11 @@ public class NavigationManager : MonoBehaviour
     [SerializeField, Min(1)] private int maxSalvageLocations = 5;
     [SerializeField, Min(1f)] private float salvageSpawnInterval = 30f;
 
+    [Header("Merchant Generation")]
+    [SerializeField] private List<ShopProductData> shopCatalog = new();
+
+    [SerializeField, Min(1)] private int maxMerchantOffers = 5;
+
     private float remainingSpawnTime;
 
     public Vector2Int CurrentPosition => currentPosition;
@@ -147,6 +152,12 @@ public class NavigationManager : MonoBehaviour
         {
             PopulateSalvageReserve(mapPoint[index].Reserve);
         }
+
+        if (mapPoint[index].LocationType == LocationType.Merchant)
+        {
+            mapPoint[index].Stock.GenerateOffers(shopCatalog,maxMerchantOffers);
+        }
+
 
         OnNavigationChange?.Invoke();
 
