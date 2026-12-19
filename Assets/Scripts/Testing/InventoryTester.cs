@@ -301,4 +301,32 @@ public class InventoryTester : MonoBehaviour
                   $"Credits: {previousCredits} -> {wallet.Credits} | " +
                   $"Stock: {previousStock} -> {testOffer.CurrentStock}");
     }
+
+    [Title("Galactic Market Testing")]
+    [SerializeField] private GalacticMarket galacticMarket;
+    [SerializeField] private SellableItemData testSellable;
+    [SerializeField] private int testSaleAmount = 20;
+
+    [FoldoutGroup("Market"), Button]
+    private void CheckMarketPrice()
+    {
+        Debug.Log($"Material: {testSellable.ItemName} | " +
+                  $"Base price: {testSellable.Value} CR | " +
+                  $"Current price: {galacticMarket.GetSellPrice(testSellable)} CR | " +
+                  $"Saturation: {galacticMarket.GetSaturation(testSellable)}%");
+    }
+
+    [FoldoutGroup("Market"), Button]
+    private void RegisterTestSale()
+    {
+        galacticMarket.RegisterSale(testSellable, testSaleAmount);
+        CheckMarketPrice();
+    }
+
+    [FoldoutGroup("Market"), Button]
+    private void RecoverMarket()
+    {
+        galacticMarket.RecoverMarket();
+        CheckMarketPrice();
+    }
 }

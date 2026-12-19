@@ -38,6 +38,8 @@ public class SellingUI : MonoBehaviour
 
         station.Inventory.OnInventoryChanged += Refresh;
         wallet.OnCreditsChanged += Refresh;
+        if (currentStation.Market != null)
+            currentStation.Market.OnMarketChanged += Refresh;
         Refresh();
     }
 
@@ -52,7 +54,9 @@ public class SellingUI : MonoBehaviour
         {
             currentWallet.OnCreditsChanged -= Refresh;
         }
-       
+
+        if (currentStation != null && currentStation.Market != null)
+            currentStation.Market.OnMarketChanged -= Refresh;
 
         currentStation = null;
         currentWallet = null;

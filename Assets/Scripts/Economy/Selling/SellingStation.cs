@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -5,7 +6,9 @@ public class SellingStation : MonoBehaviour, IInteractable
 {
     [SerializeField] private Inventory inventory = new();
     [SerializeField] private NavigationManager navigationManager;
+    [SerializeField] private GalacticMarket galacticMarket;
 
+    public GalacticMarket Market => galacticMarket;
     public Inventory Inventory => inventory;
 
     private void Awake()
@@ -29,6 +32,9 @@ public class SellingStation : MonoBehaviour, IInteractable
 
     public int GetTotalValue()
     {
+        if (galacticMarket == null)
+            return 0;
+
         int totalValue = 0;
 
         foreach (var slot in inventory.Slots)
@@ -41,10 +47,9 @@ public class SellingStation : MonoBehaviour, IInteractable
                 continue;
             }
 
-            if (sell.Value <= 0)
-                continue;
 
-            totalValue += sell.Value * slot.CurrentAmount;
+
+            totalValue += galacticMarket.GetSellPrice(sell) * slot.CurrentAmount;
         }
 
         return totalValue ;
@@ -54,8 +59,11 @@ public class SellingStation : MonoBehaviour, IInteractable
     {
 
 
-        if (wallet == null|| !CanTrade())
+        if (wallet == null|| galacticMarket == null || !CanTrade())
             return 0;
+
+        Dictionary<SellableItemData, int> soldItems = new();
+
         int totalValue = 0;
 
         for (int i = 0; i < inventory.Slots.Count; i++)
@@ -69,25 +77,42 @@ public class SellingStation : MonoBehaviour, IInteractable
                 continue;
             }
 
-            if (sell.Value <= 0)
-                continue;
 
             var current = slot.CurrentAmount;
-            var unit = sell.Value;
+            var unit = galacticMarket.GetSellPrice(sell);
 
-           
+            if (unit <= 0)
+                continue;
 
             var resto = inventory.RemoveItemAt(i, current);
 
             var removedAmount = current - resto;
 
+            if (removedAmount <= 0)
+                continue;
+
+            if(soldItems.TryGetValue(sell,out int itemAmount))
+            {
+                soldItems[sell] += removedAmount;
+            }
+            else
+            {
+                soldItems.Add(sell, removedAmount);
+            }
+
             totalValue += removedAmount * unit;
+
+
 
 
         }
 
         wallet.AddCredits(totalValue);
 
+        foreach (var item in soldItems)
+        {
+            galacticMarket.RegisterSale(item.Key, item.Value);
+        }
         return totalValue;
     }
 

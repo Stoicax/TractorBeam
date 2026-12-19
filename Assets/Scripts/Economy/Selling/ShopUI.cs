@@ -31,17 +31,66 @@ public class ShopUI : MonoBehaviour
 
 
 
-    public void Bind(SellingStation station, PlayerWallet wallet,
-    PlayerItemReceiver receiver, Inventory inventory)
+    public void Bind(
+     SellingStation station,
+     PlayerWallet wallet,
+     PlayerItemReceiver receiver,
+     Inventory inventory)
     {
+        Unbind();
 
+        if (station == null || wallet == null ||
+            receiver == null || inventory == null)
+            return;
+
+        currentStation = station;
+        this.wallet = wallet;
+        this.receiver = receiver;
+        this.inventory = inventory;
+
+        wallet.OnCreditsChanged += Refresh;
+        inventory.OnInventoryChanged += Refresh;
+
+        GenerateSlots();
+        Refresh();
     }
-
     public void Unbind()
     {
-       
+        if (wallet != null)
+            wallet.OnCreditsChanged -= Refresh;
+
+        if (inventory != null)
+            inventory.OnInventoryChanged -= Refresh;
+
+        ClearSlots();
+
+        currentStation = null;
+        wallet = null;
+        receiver = null;
+        inventory = null;
+
+        selectedOffer = null;
+        selectedAmount = 0;
+
+        increaseButton.interactable = false;
+        decreaseButton.interactable = false;
+        purchaseButton.interactable = false;
+    }
+  private void Awake()
+    {
+        increaseButton.onClick.AddListener(IncreaseAmount);
+        decreaseButton.onClick.AddListener(DecreaseAmount);
+        purchaseButton.onClick.AddListener(Purchase);
     }
 
+    private void OnDestroy()
+    {
+        increaseButton.onClick.RemoveListener(IncreaseAmount);
+        decreaseButton.onClick.RemoveListener(DecreaseAmount);
+        purchaseButton.onClick.RemoveListener(Purchase);
+
+        Unbind();
+    }
     private void GenerateSlots()
     {
         ClearSlots();
@@ -166,9 +215,9 @@ public class ShopUI : MonoBehaviour
             selectedAmount = 0;
             quantityText.text = 0.ToString() ;
             totalPriceText.text = "0 CR";
-            decreaseButton.enabled = false;
-            increaseButton.enabled = false;
-            purchaseButton.enabled = false;
+            decreaseButton.interactable = false;
+            increaseButton.interactable = false;
+            purchaseButton.interactable = false;
             return;
 
         }
@@ -199,7 +248,19 @@ public class ShopUI : MonoBehaviour
 
     private void Purchase()
     {
+        if (currentStation == null || wallet == null ||
+            receiver == null || selectedOffer == null ||
+            selectedAmount <= 0)
+            return;
 
+        currentStation.TryPurchase(
+            selectedOffer,
+            selectedAmount,
+            wallet,
+            receiver,
+            out _);
+
+        Refresh();
     }
 
 }
