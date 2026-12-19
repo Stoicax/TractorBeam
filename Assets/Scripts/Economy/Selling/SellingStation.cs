@@ -8,6 +8,13 @@ public class SellingStation : MonoBehaviour, IInteractable
     [SerializeField] private NavigationManager navigationManager;
     [SerializeField] private GalacticMarket galacticMarket;
 
+    [SerializeField, Min(1)] private int fuelUnitPrice = 10;
+
+    public int FuelUnitPrice => fuelUnitPrice;
+
+    public ShipFuel Fuel => navigationManager != null
+        ? navigationManager.Fuel
+        : null;
     public GalacticMarket Market => galacticMarket;
     public Inventory Inventory => inventory;
 
@@ -174,7 +181,7 @@ public class SellingStation : MonoBehaviour, IInteractable
 
     public bool CanTrade()
     {
-        if (navigationManager == null)
+        if (navigationManager == null || navigationManager.IsTravelling)
         {
             return false;
         }
@@ -192,5 +199,48 @@ public class SellingStation : MonoBehaviour, IInteractable
             return null;
 
         return navigationManager.GetLocation(navigationManager.CurrentPosition).Stock;
+    }
+
+    public bool CanBuyFuel(int amount, PlayerWallet wallet)
+    {
+        if (wallet == null || Fuel == null || amount <= 0 || !CanTrade() || fuelUnitPrice <= 0)
+            return false;
+
+        var remaining = Fuel.Capacity - Fuel.CurrentFuel;
+
+
+        if (amount > remaining)
+            return false;
+
+        int total = amount * fuelUnitPrice;
+
+        return wallet.CanAfford(total);
+        
+
+
+    }
+
+
+    public bool TryBuyFuel(int amount, PlayerWallet wallet)
+    {
+        if (!CanBuyFuel(amount,wallet))
+            return false;
+
+        int total = amount * fuelUnitPrice;
+
+        if (!wallet.TrySpendCredits(total))
+        {
+            return false;
+        }
+
+        var rest = amount - Fuel.AddFuel(amount);
+
+        if(rest > 0)
+        {
+            wallet.AddCredits(rest * FuelUnitPrice);
+        }
+
+        return rest < amount;
+
     }
 }

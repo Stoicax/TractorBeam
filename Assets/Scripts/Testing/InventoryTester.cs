@@ -116,6 +116,7 @@ public class InventoryTester : MonoBehaviour
 
         Debug.Log($"Travel successful: {success} | " +
                   $"Current position: {navigationManager.CurrentPosition}");
+        CheckFuel();
     }
 
    
@@ -328,5 +329,39 @@ public class InventoryTester : MonoBehaviour
     {
         galacticMarket.RecoverMarket();
         CheckMarketPrice();
+    }
+
+    [Title("Fuel Testing")]
+    [SerializeField] private ShipFuel shipFuel;
+    [SerializeField] private int testFuelAmount = 3;
+
+    [FoldoutGroup("Fuel"), Button]
+    private void CheckFuel()
+    {
+        Debug.Log($"Fuel: {shipFuel.CurrentFuel}/{shipFuel.Capacity}");
+    }
+
+    [FoldoutGroup("Fuel"), Button]
+    private void ConsumeTestFuel()
+    {
+        Debug.Log($"Consumption successful: {shipFuel.TryConsume(testFuelAmount)}");
+        CheckFuel();
+    }
+
+    [FoldoutGroup("Fuel"), Button]
+    private void AddTestFuel()
+    {
+        int added = shipFuel.AddFuel(testFuelAmount);
+
+        Debug.Log($"Fuel added: {added}");
+        CheckFuel();
+    }
+
+    [FoldoutGroup("Fuel"), Button]
+    private void CheckTravelCost()
+    {
+        Debug.Log($"Distance: {navigationManager.GetTravelDistance(testCoordinates)} | " +
+                  $"Fuel cost: {navigationManager.GetFuelCost(testCoordinates)} | " +
+                  $"Can travel: {navigationManager.CanTravel(testCoordinates)}");
     }
 }

@@ -19,6 +19,11 @@ public class ShopUI : MonoBehaviour
     [SerializeField] private Button increaseButton;
     [SerializeField] private Button purchaseButton;
 
+    [Header("Refueling")]
+    [SerializeField] private TMP_Text currentFuelText;
+    [SerializeField] private TMP_Text refuelButtonText;
+    [SerializeField] private Button refuelButton;
+
     private SellingStation currentStation;
     private PlayerWallet wallet;
     private PlayerItemReceiver receiver;
@@ -43,6 +48,7 @@ public class ShopUI : MonoBehaviour
             receiver == null || inventory == null)
             return;
 
+
         currentStation = station;
         this.wallet = wallet;
         this.receiver = receiver;
@@ -51,6 +57,8 @@ public class ShopUI : MonoBehaviour
         wallet.OnCreditsChanged += Refresh;
         inventory.OnInventoryChanged += Refresh;
 
+        if (currentStation.Fuel != null)
+            currentStation.Fuel.OnFuelChanged += RefreshFuel;
         GenerateSlots();
         Refresh();
     }
@@ -61,6 +69,11 @@ public class ShopUI : MonoBehaviour
 
         if (inventory != null)
             inventory.OnInventoryChanged -= Refresh;
+
+        if (currentStation != null && currentStation.Fuel != null)
+            currentStation.Fuel.OnFuelChanged -= RefreshFuel;
+
+        refuelButton.interactable = false;
 
         ClearSlots();
 
@@ -81,6 +94,7 @@ public class ShopUI : MonoBehaviour
         increaseButton.onClick.AddListener(IncreaseAmount);
         decreaseButton.onClick.AddListener(DecreaseAmount);
         purchaseButton.onClick.AddListener(Purchase);
+        refuelButton.onClick.AddListener(Refuel);
     }
 
     private void OnDestroy()
@@ -88,6 +102,7 @@ public class ShopUI : MonoBehaviour
         increaseButton.onClick.RemoveListener(IncreaseAmount);
         decreaseButton.onClick.RemoveListener(DecreaseAmount);
         purchaseButton.onClick.RemoveListener(Purchase);
+        refuelButton.onClick.RemoveListener(Refuel);
 
         Unbind();
     }
@@ -209,6 +224,7 @@ public class ShopUI : MonoBehaviour
 
 
         }
+        RefreshFuel();
         if (selectedOffer == null)
         {
             selectedItemText.text = "Select a product";
@@ -261,6 +277,36 @@ public class ShopUI : MonoBehaviour
             out _);
 
         Refresh();
+    }
+
+
+    private void Refuel()
+    {
+        if(currentStation == null || wallet == null)
+        {
+            return;
+        }
+
+        currentStation.TryBuyFuel(1,wallet);
+        RefreshFuel();
+       
+    }
+
+    private void RefreshFuel()
+    {
+        if (currentStation == null || wallet == null || currentStation.Fuel == null)
+        {
+            return;
+        }
+
+
+
+        currentFuelText.text = $"{currentStation.Fuel.CurrentFuel}/{currentStation.Fuel.Capacity}";
+
+        refuelButtonText.text = $"REFUEL +1 ({currentStation.FuelUnitPrice} CR)";
+
+        refuelButton.interactable = currentStation.CanBuyFuel(1,wallet);
+
     }
 
 }
