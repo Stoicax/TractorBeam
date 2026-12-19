@@ -46,6 +46,8 @@ public class MerchantStock
 
             tempOffersList.RemoveAt(rand);
         }
+
+
     }
     public bool ContainsOffer(MerchantOffer offer)
     {

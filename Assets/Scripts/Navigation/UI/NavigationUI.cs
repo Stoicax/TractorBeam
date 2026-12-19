@@ -23,6 +23,9 @@ public class NavigationUI : MonoBehaviour
 
     [SerializeField] private TMP_Text travelButtonText;
 
+    [SerializeField] private TMP_Text dayText;
+    [SerializeField] private TMP_Text lifetimeText;
+
     private NavigationManager navigationManager;
 
     private Vector2Int? selectedPosition;
@@ -135,6 +138,7 @@ public class NavigationUI : MonoBehaviour
         RefreshDestination();
         RefreshFuel();
         RefreshTravelStatus();
+        RefreshDay();
 
     }
 
@@ -164,13 +168,15 @@ public class NavigationUI : MonoBehaviour
     }
 
     private void RefreshDestination() {
-      
+        lifetimeText.text = "";
+        fuelCostText.text = "";
         if (navigationManager == null || selectedPosition == null)
         {
             locationNameText.text = "";
             locationTypeText.text = "";
+
        
-            fuelCostText.text = "";
+          
 
             travelButton.interactable = false;
             remainingScrapLabel.gameObject.SetActive(false);
@@ -222,9 +228,31 @@ public class NavigationUI : MonoBehaviour
 
             fuelCostText.text = cost == 0 ? "FREE" : $"{cost} FUEL";
         }
+
+        switch (data.LocationType)
+        {
+            case LocationType.Salvage:
+                lifetimeText.text = $"DAYS LEFT: {data.DaysRemaining}";
+                break;
+
+            case LocationType.Merchant:
+                lifetimeText.text =
+                    $"RESTOCK IN: {navigationManager.DaysUntilMerchantRefresh} DAYS";
+                break;
+
+            default:
+                lifetimeText.text = "";
+                break;
+        }
     }
 
+    private void RefreshDay()
+    {
+        if (navigationManager == null || navigationManager.Clock == null)
+            return;
 
+        dayText.text = $"DAY {navigationManager.Clock.CurrentDay}";
+    }
     private void Travel()
     {
 

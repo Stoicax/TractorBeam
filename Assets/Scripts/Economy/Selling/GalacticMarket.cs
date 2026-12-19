@@ -8,6 +8,8 @@ public class GalacticMarket : MonoBehaviour
     [SerializeField]private int saturationPerUnit = 1;
     private readonly Dictionary<SellableItemData, int> saturation = new();
 
+    [SerializeField] private GalacticClock galacticClock;
+
     [SerializeField, Min(1)]
     private int dailyRecovery = 10;
     public event Action OnMarketChanged;
@@ -69,6 +71,7 @@ public class GalacticMarket : MonoBehaviour
 
     public void RecoverMarket()
     {
+        Debug.Log("RecoverMarket called");
         if (saturation.Count <= 0)
             return;
 
@@ -90,5 +93,17 @@ public class GalacticMarket : MonoBehaviour
             }
         }
         OnMarketChanged?.Invoke();
+    }
+
+    private void OnEnable()
+    {
+        if (galacticClock != null)
+            galacticClock.OnDayChanged += RecoverMarket;
+    }
+
+    private void OnDisable()
+    {
+        if (galacticClock != null)
+            galacticClock.OnDayChanged -= RecoverMarket;
     }
 }

@@ -2230,6 +2230,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0225cfacf61f724fb4ee329abefffbe, type: 3}
+--- !u!1 &78701868
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 78701869}
+  - component: {fileID: 78701870}
+  m_Layer: 0
+  m_Name: Clock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &78701869
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78701868}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1661081133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &78701870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 78701868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f5107ab6c87124e86820b019e3c191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GalacticClock
+  currentDay: 1
 --- !u!1 &79879174
 GameObject:
   m_ObjectHideFlags: 0
@@ -10212,6 +10257,9 @@ MonoBehaviour:
   maxMerchantOffers: 5
   shipFuel: {fileID: 1906494560}
   travelDuration: 15
+  galacticClock: {fileID: 78701870}
+  merchantRefreshInterval: 3
+  salvageLifetimeDays: 5
 --- !u!1001 &354680591
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48741,6 +48789,7 @@ Transform:
   - {fileID: 354363968}
   - {fileID: 2051006984}
   - {fileID: 1906494559}
+  - {fileID: 78701869}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1662417785 stripped
@@ -58376,6 +58425,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GalacticMarket
   minimumPricePercent: 20
   saturationPerUnit: 1
+  galacticClock: {fileID: 78701870}
   dailyRecovery: 10
 --- !u!1001 &2051559648
 PrefabInstance:
