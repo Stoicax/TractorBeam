@@ -51929,6 +51929,10 @@ MonoBehaviour:
   slotIndex: 0
   navigationManager: {fileID: 354363969}
   testCoordinates: {x: 0, y: 0}
+  sellingStation: {fileID: 284694776}
+  wallet: {fileID: 1815251026}
+  itemReceiver: {fileID: 8258152660030835947}
+  shopOfferIndex: 0
 --- !u!4 &1793978369
 Transform:
   m_ObjectHideFlags: 0
