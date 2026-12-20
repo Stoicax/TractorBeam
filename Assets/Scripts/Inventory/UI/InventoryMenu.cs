@@ -54,4 +54,9 @@ public class InventoryMenu : MonoBehaviour
         return null;
     }
 
+
+    public void SetExternalInventoryVisible(bool visible)
+    {
+        externalInventoryPanel.SetActive(visible);
+    }
 }

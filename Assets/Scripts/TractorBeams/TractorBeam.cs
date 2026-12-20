@@ -10,7 +10,7 @@ public class TractorBeam : MonoBehaviour
     [SerializeField] float extractionSpeedMultiplier = 1;
 
     [SerializeField] private ScrapPlatform platform;
-   
+    [SerializeField] private ExtractionStatsManager extractionStatsManager;
 
     [SerializeField] private NavigationManager navigationManager;
 
@@ -19,7 +19,11 @@ public class TractorBeam : MonoBehaviour
   
     private bool isPaused;
     public bool IsExtracting => !isPaused && CanExtract();
+    public float CurrentSpeedMultiplier =>extractionSpeedMultiplier *
+        (extractionStatsManager != null ? extractionStatsManager.SpeedMultiplier : 1f);
 
+    public int CurrentItemsPerExtraction =>itemsPerExtraction +
+        (extractionStatsManager != null ? extractionStatsManager.BonusItemsPerExtraction : 0);
 
     private void Awake()
     {
@@ -66,7 +70,7 @@ public class TractorBeam : MonoBehaviour
 
     private void CompleteExtraction()
     {
-        var maxSpawnItems = Mathf.Min(itemsPerExtraction, platform.AvailableSpace);
+        var maxSpawnItems = Mathf.Min(CurrentItemsPerExtraction, platform.AvailableSpace);
 
 
      
@@ -95,7 +99,7 @@ public class TractorBeam : MonoBehaviour
 
     public bool CanExtract()
     {
-        if (platform == null ||navigationManager == null|| !platform.HasAvailableSpace() ||  itemsPerExtraction <=0)
+        if (platform == null ||navigationManager == null|| !platform.HasAvailableSpace() ||  CurrentItemsPerExtraction <=0)
             return false;
 
 

@@ -116,6 +116,7 @@ public class InventoryTester : MonoBehaviour
 
         Debug.Log($"Travel successful: {success} | " +
                   $"Current position: {navigationManager.CurrentPosition}");
+        CheckFuel();
     }
 
    
@@ -300,5 +301,67 @@ public class InventoryTester : MonoBehaviour
                   $"Purchased: {purchasedAmount} | " +
                   $"Credits: {previousCredits} -> {wallet.Credits} | " +
                   $"Stock: {previousStock} -> {testOffer.CurrentStock}");
+    }
+
+    [Title("Galactic Market Testing")]
+    [SerializeField] private GalacticMarket galacticMarket;
+    [SerializeField] private SellableItemData testSellable;
+    [SerializeField] private int testSaleAmount = 20;
+
+    [FoldoutGroup("Market"), Button]
+    private void CheckMarketPrice()
+    {
+        Debug.Log($"Material: {testSellable.ItemName} | " +
+                  $"Base price: {testSellable.Value} CR | " +
+                  $"Current price: {galacticMarket.GetSellPrice(testSellable)} CR | " +
+                  $"Saturation: {galacticMarket.GetSaturation(testSellable)}%");
+    }
+
+    [FoldoutGroup("Market"), Button]
+    private void RegisterTestSale()
+    {
+        galacticMarket.RegisterSale(testSellable, testSaleAmount);
+        CheckMarketPrice();
+    }
+
+    [FoldoutGroup("Market"), Button]
+    private void RecoverMarket()
+    {
+        galacticMarket.RecoverMarket();
+        CheckMarketPrice();
+    }
+
+    [Title("Fuel Testing")]
+    [SerializeField] private ShipFuel shipFuel;
+    [SerializeField] private int testFuelAmount = 3;
+
+    [FoldoutGroup("Fuel"), Button]
+    private void CheckFuel()
+    {
+        Debug.Log($"Fuel: {shipFuel.CurrentFuel}/{shipFuel.Capacity}");
+    }
+
+    [FoldoutGroup("Fuel"), Button]
+    private void ConsumeTestFuel()
+    {
+        Debug.Log($"Consumption successful: {shipFuel.TryConsume(testFuelAmount)}");
+        CheckFuel();
+    }
+
+    [FoldoutGroup("Fuel"), Button]
+    private void AddTestFuel()
+    {
+        int added = shipFuel.AddFuel(testFuelAmount);
+
+        Debug.Log($"Fuel added: {added}");
+        CheckFuel();
+    }
+
+    [FoldoutGroup("Fuel"), Button]
+    private void CheckTravelCost()
+    {
+        Debug.Log($"Distance: {navigationManager.GetTravelDistance(testCoordinates)} | " +
+                  $"Fuel cost: {navigationManager.GetFuelCost(testCoordinates)} | " +
+                  $"Can travel: {navigationManager.CanTravel(testCoordinates)}");
     }
 }

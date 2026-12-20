@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -5,7 +6,16 @@ public class SellingStation : MonoBehaviour, IInteractable
 {
     [SerializeField] private Inventory inventory = new();
     [SerializeField] private NavigationManager navigationManager;
+    [SerializeField] private GalacticMarket galacticMarket;
 
+    [SerializeField, Min(1)] private int fuelUnitPrice = 10;
+
+    public int FuelUnitPrice => fuelUnitPrice;
+
+    public ShipFuel Fuel => navigationManager != null
+        ? navigationManager.Fuel
+        : null;
+    public GalacticMarket Market => galacticMarket;
     public Inventory Inventory => inventory;
 
     private void Awake()
@@ -29,6 +39,9 @@ public class SellingStation : MonoBehaviour, IInteractable
 
     public int GetTotalValue()
     {
+        if (galacticMarket == null)
+            return 0;
+
         int totalValue = 0;
 
         foreach (var slot in inventory.Slots)
@@ -41,10 +54,9 @@ public class SellingStation : MonoBehaviour, IInteractable
                 continue;
             }
 
-            if (sell.Value <= 0)
-                continue;
 
-            totalValue += sell.Value * slot.CurrentAmount;
+
+            totalValue += galacticMarket.GetSellPrice(sell) * slot.CurrentAmount;
         }
 
         return totalValue ;
@@ -54,8 +66,11 @@ public class SellingStation : MonoBehaviour, IInteractable
     {
 
 
-        if (wallet == null|| !CanTrade())
+        if (wallet == null|| galacticMarket == null || !CanTrade())
             return 0;
+
+        Dictionary<SellableItemData, int> soldItems = new();
+
         int totalValue = 0;
 
         for (int i = 0; i < inventory.Slots.Count; i++)
@@ -69,25 +84,42 @@ public class SellingStation : MonoBehaviour, IInteractable
                 continue;
             }
 
-            if (sell.Value <= 0)
-                continue;
 
             var current = slot.CurrentAmount;
-            var unit = sell.Value;
+            var unit = galacticMarket.GetSellPrice(sell);
 
-           
+            if (unit <= 0)
+                continue;
 
             var resto = inventory.RemoveItemAt(i, current);
 
             var removedAmount = current - resto;
 
+            if (removedAmount <= 0)
+                continue;
+
+            if(soldItems.TryGetValue(sell,out int itemAmount))
+            {
+                soldItems[sell] += removedAmount;
+            }
+            else
+            {
+                soldItems.Add(sell, removedAmount);
+            }
+
             totalValue += removedAmount * unit;
+
+
 
 
         }
 
         wallet.AddCredits(totalValue);
 
+        foreach (var item in soldItems)
+        {
+            galacticMarket.RegisterSale(item.Key, item.Value);
+        }
         return totalValue;
     }
 
@@ -149,7 +181,7 @@ public class SellingStation : MonoBehaviour, IInteractable
 
     public bool CanTrade()
     {
-        if (navigationManager == null)
+        if (navigationManager == null || navigationManager.IsTravelling)
         {
             return false;
         }
@@ -167,5 +199,48 @@ public class SellingStation : MonoBehaviour, IInteractable
             return null;
 
         return navigationManager.GetLocation(navigationManager.CurrentPosition).Stock;
+    }
+
+    public bool CanBuyFuel(int amount, PlayerWallet wallet)
+    {
+        if (wallet == null || Fuel == null || amount <= 0 || !CanTrade() || fuelUnitPrice <= 0)
+            return false;
+
+        var remaining = Fuel.Capacity - Fuel.CurrentFuel;
+
+
+        if (amount > remaining)
+            return false;
+
+        int total = amount * fuelUnitPrice;
+
+        return wallet.CanAfford(total);
+        
+
+
+    }
+
+
+    public bool TryBuyFuel(int amount, PlayerWallet wallet)
+    {
+        if (!CanBuyFuel(amount,wallet))
+            return false;
+
+        int total = amount * fuelUnitPrice;
+
+        if (!wallet.TrySpendCredits(total))
+        {
+            return false;
+        }
+
+        var rest = amount - Fuel.AddFuel(amount);
+
+        if(rest > 0)
+        {
+            wallet.AddCredits(rest * FuelUnitPrice);
+        }
+
+        return rest < amount;
+
     }
 }

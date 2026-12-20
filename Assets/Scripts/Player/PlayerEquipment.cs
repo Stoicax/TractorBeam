@@ -8,7 +8,7 @@ public class PlayerEquipment : MonoBehaviour
 
     private int activeIndex = -1;
     private EquipmentData activeEquipment;
-
+    [SerializeField] private ToolData startingTool;
     public Inventory Inventory => inventory;
     public int ActiveIndex => activeIndex;
     public EquipmentData ActiveEquipment => activeEquipment;
@@ -19,7 +19,16 @@ public class PlayerEquipment : MonoBehaviour
     {
         inventory.Initialize();
     }
+    private void Start()
+    {
+        if (startingTool == null)
+            return;
 
+        if (Inventory.GetItemAmount(startingTool) > 0)
+            return;
+
+        Inventory.AddItem(startingTool, 1);
+    }
     private void OnEnable()
     {
         inventory.OnInventoryChanged += RefreshActiveEquipment;

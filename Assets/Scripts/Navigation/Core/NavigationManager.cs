@@ -29,7 +29,30 @@ public class NavigationManager : MonoBehaviour
 
     [SerializeField, Min(1)] private int maxMerchantOffers = 5;
 
-    private float remainingSpawnTime;
+   
+
+    [Header("Fuel")]
+    [SerializeField] private ShipFuel shipFuel;
+    public ShipFuel Fuel => shipFuel;
+
+
+    [Header("Travel")]
+    [SerializeField, Min(0.1f)] private float travelDuration = 15f;
+    private float remainingTravelTime;
+    private Vector2Int travelDestination;
+    private bool isTravelling;
+    public bool IsTravelling => isTravelling;
+    public float RemainingTravelTime => remainingTravelTime;
+    public Vector2Int TravelDestination => travelDestination;
+
+
+    [SerializeField] private GalacticClock galacticClock;
+    [SerializeField, Min(1)] private int merchantRefreshInterval = 3;
+
+    private int daysSinceMerchantRefresh;
+
+    [SerializeField, Min(1)] private int salvageLifetimeDays = 5;
+    public GalacticClock Clock => galacticClock;
 
     public Vector2Int CurrentPosition => currentPosition;
     public IReadOnlyList<LocationData> MapPoint => mapPoint;
@@ -37,26 +60,32 @@ public class NavigationManager : MonoBehaviour
     public int Capacity => width * height;
     public event Action OnNavigationChange;
 
+    public int DaysUntilMerchantRefresh =>
+    Mathf.Max(0, merchantRefreshInterval - daysSinceMerchantRefresh);
+
     private void Awake()
     {
         Initialize();
         GenerateInitialLocations();
 
-        remainingSpawnTime = salvageSpawnInterval;
+        
     }
-
-
-    private void Update()
+    private void OnEnable()
     {
-        remainingSpawnTime -= Time.deltaTime;
-        if(remainingSpawnTime > 0)
-        {
-            return;
-        }
-
-        TryGenerateSalvageLocation();
-        remainingSpawnTime = salvageSpawnInterval;
+        if (galacticClock != null)
+            galacticClock.OnDayChanged += HandleDayChanged;
     }
+
+    private void OnDisable()
+    {
+        if (galacticClock != null)
+            galacticClock.OnDayChanged -= HandleDayChanged;
+    }
+
+   private void Update()
+{
+    UpdateTravel();
+}
     public void Initialize()
     {
         if (mapPoint.Count >= Capacity)
@@ -106,12 +135,14 @@ public class NavigationManager : MonoBehaviour
 
     public bool CanTravel(Vector2Int destination)
     {
-        if(GetLocation(destination) == null ||destination == currentPosition)
+        if(GetLocation(destination) == null ||destination == currentPosition 
+            || shipFuel == null || isTravelling)
         {
             return false;
         }
 
-        return true;
+        var cost = GetFuelCost(destination);
+        return shipFuel.CanConsume(cost);
     }
 
     public bool TryTravel(Vector2Int destination)
@@ -119,22 +150,88 @@ public class NavigationManager : MonoBehaviour
         if (!CanTravel(destination))
             return false;
 
-        var lastPosition = currentPosition;
-        currentPosition = destination;
+        var cost = GetFuelCost(destination);
 
-        var lastLocation = GetLocation(lastPosition);
-
-        if (lastLocation != null && lastLocation.LocationType == LocationType.Salvage &&  lastLocation.Reserve != null && lastLocation.Reserve.IsDepleted)
+        if (!shipFuel.TryConsume(cost))
         {
-            if (SetLocation(lastPosition, "Empty Space", LocationType.Empty))
-                return true;
+            return false;
         }
+
+        travelDestination = destination;
+        remainingTravelTime = travelDuration;
+        isTravelling = true;
+
 
         OnNavigationChange?.Invoke();
 
         return true;
     }
 
+    private void CompleteTravel()
+    {
+        if (!isTravelling)
+        {
+            return;
+        }
+
+
+
+        var lastPosition = currentPosition;
+        currentPosition = travelDestination;
+
+        isTravelling = false;
+
+        remainingTravelTime = 0;
+
+
+        var lastLocation = GetLocation(lastPosition);
+
+        if (lastLocation != null && lastLocation.LocationType == LocationType.Salvage && lastLocation.Reserve != null && lastLocation.Reserve.IsDepleted)
+        {
+            if (SetLocation(lastPosition, "Empty Space", LocationType.Empty))
+            {
+                galacticClock.AdvanceDay();
+                return;
+            }
+               
+        }
+        galacticClock.AdvanceDay();
+        OnNavigationChange?.Invoke();
+    }
+
+    private void RefreshMerchantStocks()
+    {
+        foreach (var location in mapPoint)
+        {if (location == null || location.LocationType != LocationType.Merchant || location.Stock ==null)
+                continue;
+
+            location.Stock.GenerateOffers(shopCatalog, maxMerchantOffers);
+        }
+        OnNavigationChange?.Invoke();
+    }
+
+    private void HandleDayChanged()
+    {
+        daysSinceMerchantRefresh++;
+        if(daysSinceMerchantRefresh >= merchantRefreshInterval)
+        {
+            daysSinceMerchantRefresh = 0;
+            RefreshMerchantStocks();
+        }
+        UpdateSalvageLocations();
+    }
+   private void UpdateTravel()
+    {
+        if (!isTravelling)
+            return;
+
+        remainingTravelTime -= Time.deltaTime;
+
+        if (remainingTravelTime <= 0)
+        {
+            CompleteTravel();
+        }
+    }
     public bool SetLocation(Vector2Int coordinates, string locationName, LocationType locationType)
     {
         
@@ -151,6 +248,7 @@ public class NavigationManager : MonoBehaviour
         if (mapPoint[index].LocationType== LocationType.Salvage)
         {
             PopulateSalvageReserve(mapPoint[index].Reserve);
+            mapPoint[index].SetLifetime(salvageLifetimeDays);
         }
 
         if (mapPoint[index].LocationType == LocationType.Merchant)
@@ -165,6 +263,23 @@ public class NavigationManager : MonoBehaviour
         return true;
     }
 
+    private void UpdateSalvageLocations()
+    {
+        for (int i = 0; i < mapPoint.Count; i++)
+        {
+            var point = mapPoint[i];
+
+            if (point == null || point.LocationType != LocationType.Salvage || point.Coordinates == currentPosition)
+                continue;
+            if(point.AdvanceDay())
+            {
+                SetLocation(point.Coordinates, "Empty Space",  LocationType.Empty);
+            }
+        }
+
+        TryGenerateSalvageLocation();
+        OnNavigationChange?.Invoke();
+    }
     public LocationData GetRandomEmptyLocation()
     {
         List<LocationData> emptyLocations = new();
@@ -248,7 +363,7 @@ public class NavigationManager : MonoBehaviour
 
         var location = GetLocation(currentPosition);
 
-        if (location == null || location.LocationType != LocationType.Salvage || location.Reserve == null)
+        if (location == null || IsTravelling||  location.LocationType != LocationType.Salvage || location.Reserve == null)
             return false;
 
 
@@ -270,7 +385,7 @@ public class NavigationManager : MonoBehaviour
     public bool CanExtractScrap()
     {
         var location = GetLocation(currentPosition);
-        if (location == null || location.LocationType != LocationType.Salvage || location.Reserve == null)
+        if (location == null || location.LocationType != LocationType.Salvage || IsTravelling|| location.Reserve == null)
             return false;
 
         return !location.Reserve.IsDepleted;
@@ -314,4 +429,22 @@ public class NavigationManager : MonoBehaviour
 
     }
 
+    public int GetTravelDistance(Vector2Int destination)
+    {
+        int distanceX = Mathf.Abs(destination.x - currentPosition.x);
+        int distanceY = Mathf.Abs(destination.y - currentPosition.y);
+
+        return distanceX + distanceY;
+    }
+
+    public int GetFuelCost(Vector2Int destination)
+    {
+        var distance = GetTravelDistance(destination);
+
+        distance--;
+
+        distance = Mathf.Max(0, distance);
+
+        return distance;
+    }
 }

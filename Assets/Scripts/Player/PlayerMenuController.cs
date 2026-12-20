@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerMenuController : MonoBehaviour
 {
@@ -18,9 +19,30 @@ public class PlayerMenuController : MonoBehaviour
     [SerializeField] private GameObject navigationMenu;
     [SerializeField] private NavigationUI navigationUI;
 
+    [Header("Trade")]
+    [SerializeField] private GameObject tradeTabs;
+    [SerializeField] private Button sellTabButton;
+    [SerializeField] private Button buyTabButton;
+    [SerializeField] private ShopUI shopUI;
+    [SerializeField] private PlayerItemReceiver itemReceiver;
+
+    private SellingStation currentSellingStation;
+
     private bool isMenuOpen;
 
     public bool IsMenuOpen => isMenuOpen;
+
+    private void Awake()
+    {
+        sellTabButton.onClick.AddListener(ShowSellTab);
+        buyTabButton.onClick.AddListener(ShowBuyTab);
+    }
+
+    private void OnDestroy()
+    {
+        sellTabButton.onClick.RemoveListener(ShowSellTab);
+        buyTabButton.onClick.RemoveListener(ShowBuyTab);
+    }
 
     public void OpenMenu()
     {
@@ -63,6 +85,13 @@ public class PlayerMenuController : MonoBehaviour
     {
         if (!isMenuOpen)
             return;
+
+        shopUI.Unbind();
+        shopUI.gameObject.SetActive(false);
+
+        tradeTabs.SetActive(false);
+
+        currentSellingStation = null;
 
         sellingUI.Unbind();
         sellingUI.gameObject.SetActive(false);
@@ -117,11 +146,15 @@ public class PlayerMenuController : MonoBehaviour
         if (station == null || IsMenuOpen)
             return;
 
+        currentSellingStation = station;
+
         OpenExternalMenu(station.Inventory);
 
-        sellingUI.gameObject.SetActive(true);
+        tradeTabs.SetActive(true);
 
-        sellingUI.Bind(station, playerWallet);
+        buyTabButton.interactable = currentSellingStation.CanTrade();
+
+        ShowSellTab();
 
     }
     public void OpenUpgradeMenu(UpgradeStation station)
@@ -157,5 +190,40 @@ public class PlayerMenuController : MonoBehaviour
         EnableMenu();
     }
 
+    private void ShowSellTab()
+    {
+        if (currentSellingStation == null)
+            return;
 
+        dragController.EndDrag();
+
+        shopUI.Unbind();
+        shopUI.gameObject.SetActive(false);
+
+        inventoryMenu.SetExternalInventoryVisible(true);
+
+        sellingUI.gameObject.SetActive(true);
+        sellingUI.Bind(currentSellingStation,playerWallet);
+    }
+
+
+    private void ShowBuyTab()
+    {
+        if (currentSellingStation == null)
+            return;
+        if (!currentSellingStation.CanTrade())
+        {
+            return;
+        }
+
+        dragController.EndDrag();
+
+        sellingUI.Unbind();
+        sellingUI.gameObject.SetActive(false);
+
+        inventoryMenu.SetExternalInventoryVisible(false);
+
+        shopUI.gameObject.SetActive(true);
+        shopUI.Bind(currentSellingStation, playerWallet,itemReceiver,inventoryMenu.PlayerInventory);
+    }
 }

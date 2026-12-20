@@ -9,6 +9,9 @@ public class LocationData
     [SerializeField] private Vector2Int coordinates;
     [SerializeField] private LocationType locationType;
     [SerializeField] private readonly SalvageReserve salvageReserve;
+    private int daysRemaining;
+
+    public int DaysRemaining => daysRemaining;
 
     private readonly MerchantStock merchantStock;
 
@@ -36,5 +39,19 @@ public class LocationData
             merchantStock = new();
         }
     }
+    public void SetLifetime(int days)
+    {
+        daysRemaining = Mathf.Max(0, days); 
 
+    }
+
+    public bool AdvanceDay()
+    {
+        if (locationType != LocationType.Salvage)
+            return false;
+        
+        daysRemaining = Mathf.Max(0, daysRemaining-1);
+
+        return daysRemaining == 0;
+    }
 }
