@@ -4,13 +4,17 @@ using UnityEngine;
 public class ScrapPlatform : MonoBehaviour
 {
     [SerializeField] private int maxItemsAllowed = 5;
-    public int MaxItemsAllowed => maxItemsAllowed;
+    
     [SerializeField] private List<ScrapItem> currentItems = new();
+    [SerializeField] private ExtractionStatsManager extractionStatsManager;
     public IReadOnlyList<ScrapItem> CurrentItems => currentItems;
+
     public int CurrentCountItem => currentItems.Count;
 
-    public int AvailableSpace => Mathf.Max(0, maxItemsAllowed - CurrentCountItem);
-
+    public int AvailableSpace => Mathf.Max(0, MaxItemsAllowed - CurrentCountItem);
+    public int MaxItemsAllowed =>
+    maxItemsAllowed +
+    (extractionStatsManager != null ? extractionStatsManager.BonusPlatformCapacity : 0);
 
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private float spawnRadius = 1.5f;
@@ -81,6 +85,26 @@ public class ScrapPlatform : MonoBehaviour
         {
             maxItemsAllowed += amount;
         }
+    }
+
+    public int DiscardAll()
+    {
+        List<ScrapItem> copy = new(currentItems);
+
+        int count = 0;
+
+        foreach (var item in copy)
+        {
+            if (item == null)
+                continue;
+
+            if (item.TryDiscard())
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
 }

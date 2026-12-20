@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c87cf6b248b68294b85cf452f082b889, type: 3}
-  m_Name: Cooper
+  m_Name: Copper
   m_EditorClassIdentifier: Assembly-CSharp::MaterialsItemData
-  itemName: Cooper
+  itemName: Copper
   itemDescription: Conductive metal used in electrical systems.
-  id: Cooper
+  id: Copper
   prefab: {fileID: 1906384758145082, guid: d19c36dc5f97d444fa54380cf09bd828, type: 3}
   maxStack: 50
   icon: {fileID: 6398492527668056779, guid: 584c780c3e206184a907ea32050e3162, type: 3}

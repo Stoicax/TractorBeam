@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f2e0c54dabd3a645b6bb2ea0c82fb7b, type: 3}
+  m_Name: UPG_extraction_speed
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  id: extraction_speed
+  upgradeName: Extraction Speed
+  description: Increases the extraction speed of all tractor beams.
+  icon: {fileID: -2195040084631497593, guid: 0b7c82804362db7479d08a923269b921, type: 3}
+  category: 1
+  levels:
+  - creditCost: 100
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 5
+    - item: {fileID: 11400000, guid: c73a1d06259eba449b1c79e1f3688b03, type: 2}
+      amount: 2
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 35d5c0344bd6cc44196a9e77b44aee69, type: 2}
+  - creditCost: 250
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 10
+    - item: {fileID: 11400000, guid: c73a1d06259eba449b1c79e1f3688b03, type: 2}
+      amount: 4
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: bbe50e61e45c094418d5b57d4283eac7, type: 2}
+  - creditCost: 450
+    requirements:
+    - item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
+      amount: 15
+    - item: {fileID: 11400000, guid: c73a1d06259eba449b1c79e1f3688b03, type: 2}
+      amount: 6
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 4ee2dee3dd2bc1d41ad4693b6bbf64d9, type: 2}

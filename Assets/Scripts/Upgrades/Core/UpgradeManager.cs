@@ -17,7 +17,8 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private ToolStatsManager toolStatsManager;
     [SerializeField] private ToolUnlockManager toolUnlockManager;
     [SerializeField] private PlayerItemReceiver playerItemReceiver;
-
+    [SerializeField] private ExtractionStatsManager extractionStatsManager;
+    [SerializeField] private TractorBeamUnlockManager tractorBeamUnlockManager;
     private void Start()
     {
         if (playerInventory == null || playerWallet == null)
@@ -28,7 +29,8 @@ public class UpgradeManager : MonoBehaviour
 
     public void Initialize(Inventory playerInventory, PlayerWallet playerWallet)
     {
-        context = new UpgradeContext(playerInventory, toolStatsManager, toolUnlockManager,playerItemReceiver);
+        context = new UpgradeContext(playerInventory, toolStatsManager, toolUnlockManager,playerItemReceiver,
+            extractionStatsManager, tractorBeamUnlockManager);
         wallet = playerWallet;
     }
 

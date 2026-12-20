@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61e1c74139f69ac4f9a6642ea04abb64, type: 3}
+  m_Name: FX_unlock_tractor_beam_L01_E01
+  m_EditorClassIdentifier: Assembly-CSharp::TractorBeamUnlockEffect
+  unlockCount: 1

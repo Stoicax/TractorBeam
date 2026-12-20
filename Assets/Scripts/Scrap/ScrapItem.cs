@@ -160,7 +160,22 @@ public class ScrapItem: MonoBehaviour
             }
         }
 
+       
+    }
 
+    public bool TryDiscard()
+    {
+        if (isDismantled || platform == null)
+            return false;
+
+        isDismantled = true;
+
+        platform.RemoveItem(this);
+
+        Destroy(this.gameObject);
+
+        return true;
 
     }
+
 }
