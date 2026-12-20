@@ -15,4 +15,4 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: f890d68a845ada942b5bfd88f6babe7b, type: 2}
   buyPrice: 8
   minStock: 10
-  maxStock: 30
+  maxStock: 31
