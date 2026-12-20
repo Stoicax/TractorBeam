@@ -10,11 +10,25 @@ public class ToolFeedbackUI : MonoBehaviour
 
     public void ShowMessage(string message)
     {
+        feedbackText.text = message;
+
+        feedbackText.gameObject.SetActive(true);
+
+        remainingTime = displayDuration;
 
     }
 
     private void Update()
     {
+        remainingTime -= Time.deltaTime;
+
+        if (remainingTime <= 0)
+        {
+            feedbackText.gameObject.SetActive(false);
+            return;
+        }
+          
+
 
     }
 }

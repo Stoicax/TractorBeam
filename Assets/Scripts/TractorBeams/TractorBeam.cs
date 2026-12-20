@@ -82,13 +82,15 @@ public class TractorBeam : MonoBehaviour
                     break;
                 }
 
+
+
                if(!platform.SpawnItem(scrap))
                 {
                     navigationManager.ReturnScrap( sourceReserve, scrap);
                     break;
                 }
-
-            }
+             navigationManager.ConfirmScrapExtraction(scrap);
+        }
 
 
 

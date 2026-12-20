@@ -1,74 +1,102 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 
 public class NavigationManager : MonoBehaviour
 {
+    #region Inspector References & Settings
+
+    [Header("Map")]
     [SerializeField] private int width = 5;
     [SerializeField] private int height = 5;
-
-    [SerializeField] private int initialSalvageCount = 5;
-    [SerializeField] private int initialMerchantCount = 2;
-
     [SerializeField] private Vector2Int currentPosition;
     [SerializeField] private List<LocationData> mapPoint = new();
 
     [Header("Salvage Generation")]
     [SerializeField] private List<ScrapItemData> salvageCatalog = new();
-
+    [SerializeField] private int initialSalvageCount = 5;
+    [SerializeField, Min(1)] private int maxSalvageLocations = 5;
     [SerializeField, Min(1)] private int minScrapAmount = 10;
     [SerializeField, Min(1)] private int maxScrapAmount = 25;
-
-    [Header("Dynamic Navigation")]
-    [SerializeField, Min(1)] private int maxSalvageLocations = 5;
     [SerializeField, Min(1f)] private float salvageSpawnInterval = 30f;
+
+    [Header("Salvage Lifetime")]
+    [SerializeField, Min(1)] private int minSalvageLifetimeDays = 3;
+    [SerializeField, Min(1)] private int maxSalvageLifetimeDays = 7;
+
+    [Header("Starting Progression")]
+    [SerializeField, Min(0)] private int startingCompatibleScrapCount = 3;
 
     [Header("Merchant Generation")]
     [SerializeField] private List<ShopProductData> shopCatalog = new();
-
+    [SerializeField] private int initialMerchantCount = 2;
     [SerializeField, Min(1)] private int maxMerchantOffers = 5;
-
-   
-
-    [Header("Fuel")]
-    [SerializeField] private ShipFuel shipFuel;
-    public ShipFuel Fuel => shipFuel;
-
+    [SerializeField, Min(1)] private int merchantRefreshInterval = 3;
 
     [Header("Travel")]
     [SerializeField, Min(0.1f)] private float travelDuration = 15f;
+
+    [Header("Fuel")]
+    [SerializeField] private ShipFuel shipFuel;
+
+    [Header("Galactic Clock")]
+    [SerializeField] private GalacticClock galacticClock;
+
+    #endregion
+
+
+    #region Runtime State
+
     private float remainingTravelTime;
     private Vector2Int travelDestination;
     private bool isTravelling;
+
+    private int daysSinceMerchantRefresh;
+    private int startingCompatibleScrapRemaining;
+
+    #endregion
+
+
+    #region Public Properties
+
+    // Map
+    public Vector2Int CurrentPosition => currentPosition;
+    public IReadOnlyList<LocationData> MapPoint => mapPoint;
+    public int Capacity => width * height;
+
+    // Travel
     public bool IsTravelling => isTravelling;
     public float RemainingTravelTime => remainingTravelTime;
     public Vector2Int TravelDestination => travelDestination;
 
+    // Fuel
+    public ShipFuel Fuel => shipFuel;
 
-    [SerializeField] private GalacticClock galacticClock;
-    [SerializeField, Min(1)] private int merchantRefreshInterval = 3;
-
-    private int daysSinceMerchantRefresh;
-
-    [SerializeField, Min(1)] private int salvageLifetimeDays = 5;
+    // Galactic Clock
     public GalacticClock Clock => galacticClock;
 
-    public Vector2Int CurrentPosition => currentPosition;
-    public IReadOnlyList<LocationData> MapPoint => mapPoint;
+    // Merchant
+    public int DaysUntilMerchantRefresh =>
+        Mathf.Max(0, merchantRefreshInterval - daysSinceMerchantRefresh);
 
-    public int Capacity => width * height;
+    #endregion
+
+
+    #region Events
+
     public event Action OnNavigationChange;
 
-    public int DaysUntilMerchantRefresh =>
-    Mathf.Max(0, merchantRefreshInterval - daysSinceMerchantRefresh);
+    #endregion
 
     private void Awake()
     {
         Initialize();
         GenerateInitialLocations();
+        startingCompatibleScrapRemaining = startingCompatibleScrapCount;
 
-        
+
     }
     private void OnEnable()
     {
@@ -99,6 +127,12 @@ public class NavigationManager : MonoBehaviour
         }
 
         OnNavigationChange?.Invoke();
+    }
+
+    private void OnValidate()
+    {
+        if (maxSalvageLifetimeDays < minSalvageLifetimeDays)
+            maxSalvageLifetimeDays = minSalvageLifetimeDays;
     }
 
     public int GetIndex(LocationData data)
@@ -248,7 +282,8 @@ public class NavigationManager : MonoBehaviour
         if (mapPoint[index].LocationType== LocationType.Salvage)
         {
             PopulateSalvageReserve(mapPoint[index].Reserve);
-            mapPoint[index].SetLifetime(salvageLifetimeDays);
+            int random = UnityEngine.Random.Range(minSalvageLifetimeDays, maxSalvageLifetimeDays + 1);
+            mapPoint[index].SetLifetime(random);
         }
 
         if (mapPoint[index].LocationType == LocationType.Merchant)
@@ -340,14 +375,33 @@ public class NavigationManager : MonoBehaviour
         if (reserve == null || salvageCatalog.Count <=0|| maxScrapAmount <minScrapAmount)
             return;
 
-        var randomNumber = UnityEngine.Random.Range(minScrapAmount, maxScrapAmount+1);
       
+        List<ScrapItemData> compatibleScrap = new();
 
-        for (int i = 0; i < randomNumber; i++)
+        foreach (var item in salvageCatalog)
         {
-            var randomIndex = UnityEngine.Random.Range(0, salvageCatalog.Count);
+            if (item == null)
+                continue;
 
-            reserve.AddScrap(salvageCatalog[randomIndex],1);
+            if (item.ToolsAllowed.Contains(ToolType.Wrench))
+            {
+                compatibleScrap.Add(item);
+            }
+
+        }
+        int totalScrap = UnityEngine.Random.Range(minScrapAmount, maxScrapAmount + 1);
+        int guaranteed = Mathf.Min(totalScrap,startingCompatibleScrapRemaining);
+        
+
+        for (int i = 0; i < totalScrap; i++)
+        {
+            var catalog = i < guaranteed && compatibleScrap.Count > 0 ? compatibleScrap : salvageCatalog;
+
+            int randomIndex = UnityEngine.Random.Range(0, catalog.Count);
+
+
+
+            reserve.AddScrap(catalog[randomIndex], 1);
             
         }
 
@@ -356,30 +410,37 @@ public class NavigationManager : MonoBehaviour
     }
 
 
-    public bool TryExtractScrap( out ScrapItemData scrap, out SalvageReserve sourceReserve)
-    { 
+    public bool TryExtractScrap( out ScrapItemData scrap,out SalvageReserve sourceReserve)
+    {
         scrap = null;
         sourceReserve = null;
 
-        var location = GetLocation(currentPosition);
-
-        if (location == null || IsTravelling||  location.LocationType != LocationType.Salvage || location.Reserve == null)
+        if (!CanExtractScrap())
             return false;
 
+        var location = GetLocation(currentPosition);
+        var reserve = location.Reserve;
 
-        if(location.Reserve.TryExtractScrap(out scrap))
+        bool extracted = false;
+
+        if (startingCompatibleScrapRemaining > 0)
         {
-            sourceReserve = location.Reserve;
-            OnNavigationChange?.Invoke();
-            return true;
-
+            extracted = reserve.TryExtractScrap(out scrap, ToolType.Wrench);
         }
 
+        if (!extracted)
+        {
+            extracted = reserve.TryExtractScrap(out scrap);
+        }
 
+        if (!extracted)
+            return false;
 
-        return false;
+        sourceReserve = reserve;
 
+        OnNavigationChange?.Invoke();
 
+        return true;
     }
 
     public bool CanExtractScrap()
@@ -446,5 +507,16 @@ public class NavigationManager : MonoBehaviour
         distance = Mathf.Max(0, distance);
 
         return distance;
+    }
+
+    public void ConfirmScrapExtraction(ScrapItemData scrap)
+    {
+        if (startingCompatibleScrapRemaining <= 0 || scrap == null)
+            return;
+
+        if (scrap.ToolsAllowed.Contains(ToolType.Wrench))
+        {
+            startingCompatibleScrapRemaining--;
+        }
     }
 }

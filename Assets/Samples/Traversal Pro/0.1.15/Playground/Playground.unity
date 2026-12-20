@@ -11495,8 +11495,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NavigationManager
   width: 5
   height: 5
-  initialSalvageCount: 34
-  initialMerchantCount: 2
   currentPosition: {x: 2, y: 2}
   mapPoint: []
   salvageCatalog:
@@ -11508,10 +11506,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 57e207794d3706e4891b96c7469c0f48, type: 2}
   - {fileID: 11400000, guid: 53a734c61edba254ebadd0780065fa9b, type: 2}
   - {fileID: 11400000, guid: 3d6f8068c3386ff43a2297b07effbe52, type: 2}
+  initialSalvageCount: 34
+  maxSalvageLocations: 6
   minScrapAmount: 12
   maxScrapAmount: 20
-  maxSalvageLocations: 6
   salvageSpawnInterval: 5
+  minSalvageLifetimeDays: 3
+  maxSalvageLifetimeDays: 7
+  startingCompatibleScrapCount: 3
   shopCatalog:
   - {fileID: 11400000, guid: 3fd639704899dd646a61156345c37ec1, type: 2}
   - {fileID: 11400000, guid: 0254bd6e7e83c4849b0140a0f903b466, type: 2}
@@ -11519,12 +11521,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2075930929e8c844bdfa9702ae6e781, type: 2}
   - {fileID: 11400000, guid: 0d9b9c75b4c934b43bb9b396e7624180, type: 2}
   - {fileID: 11400000, guid: a7adb52e34f617d49ba8ed4a5062d478, type: 2}
+  initialMerchantCount: 2
   maxMerchantOffers: 5
-  shipFuel: {fileID: 400754859}
-  travelDuration: 6
-  galacticClock: {fileID: 400754860}
   merchantRefreshInterval: 3
-  salvageLifetimeDays: 5
+  travelDuration: 6
+  shipFuel: {fileID: 400754859}
+  galacticClock: {fileID: 400754860}
 --- !u!1001 &401260565
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22782,6 +22784,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0225cfacf61f724fb4ee329abefffbe, type: 3}
+--- !u!1 &796843236
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 796843237}
+  - component: {fileID: 796843238}
+  m_Layer: 0
+  m_Name: GameSettings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &796843237
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796843236}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1661081133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &796843238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796843236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1facd6b9249ee3419959ecf117e45cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameRateLimiter
+  targetFPS: 75
 --- !u!4 &798696502 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1905152111343305323, guid: 3ae1b3c1dcc9d4e4297ce7b586ba5a22, type: 3}
@@ -48778,6 +48825,7 @@ Transform:
   - {fileID: 2124389001}
   - {fileID: 400754858}
   - {fileID: 2051006984}
+  - {fileID: 796843237}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1662417785 stripped
@@ -61311,6 +61359,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2043747857}
     m_Modifications:
+    - target: {fileID: 208208220858136637, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1676761969729647320, guid: 82b3ddba6bab008458e23059093267d1, type: 3}
       propertyPath: toolController
       value: 

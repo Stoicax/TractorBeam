@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class SalvageReserve
@@ -47,32 +49,53 @@ public class SalvageReserve
         return count;
     }
 
-    public bool TryExtractScrap(out ScrapItemData scrap)
+    public bool TryExtractScrap(out ScrapItemData scrap, ToolType? requiredTool = null)
     {
         scrap = null;
 
-       var total = GetTotalAmount(); 
+       var total = 0;
+        
 
-        if(total <= 0)
-        {
-            return false;
-        }
-      
-        var random = Random.Range(0,total);
+
       
         foreach (var item in availableScrap)
         {
+           if(requiredTool.HasValue && !item.Key.ToolsAllowed.Contains(requiredTool.Value))
+            {
+                continue;
+
+            }
+
+            total = total + item.Value;
+        }
+
+        if (total == 0)
+            return false;
+
+        int random = UnityEngine.Random.Range(0, total);
+
+
+        foreach (var item in availableScrap)
+        {
+            if (requiredTool.HasValue && !item.Key.ToolsAllowed.Contains(requiredTool.Value))
+            {
+                continue;
+
+            }
+
             if(random < item.Value)
             {
                 scrap = item.Key;
                 break;
             }
 
-            random -= item.Value;
+            random = random - item.Value;
         }
 
-        if (scrap == null)
+      if(scrap == null)
+        {
             return false;
+        }
 
         availableScrap[scrap] -=   1;
 
@@ -83,4 +106,6 @@ public class SalvageReserve
 
         return true;
     }
+
+
 }
