@@ -19,7 +19,7 @@ MonoBehaviour:
   maxStack: 1
   icon: {fileID: 21300000, guid: 511631c7a28707b48a1b5b9daa425951, type: 3}
   toolUseMode: 0
-  toolType: 3
+  toolType: 2
   damage: 5
   useInterval: 2
   range: 5

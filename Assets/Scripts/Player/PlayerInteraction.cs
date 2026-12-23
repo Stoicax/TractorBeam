@@ -10,6 +10,7 @@ public class PlayerInteraction : MonoBehaviour
     [OdinSerialize,ShowInInspector] private IHoldInteractable currentIHoldInteractable;
     [OdinSerialize,ShowInInspector] private IHoldInteractable activeHoldInteratable;
 
+    [SerializeField] private PlayerScrapCarrier scrapCarrier;
     [SerializeField] float distance = 5f;
     [SerializeField] LayerMask interactLayer;
 
@@ -66,23 +67,34 @@ public class PlayerInteraction : MonoBehaviour
         
     }
 
-    bool ShouldInteract()
+    private bool ShouldInteract()
     {
+        bool hasTarget = currentIInteractableObject != null ||
+                         currentIHoldInteractable != null;
 
-        return (currentIInteractableObject != null || currentIHoldInteractable != null)  && activeHoldInteratable == null;
+        bool isCarrying = scrapCarrier != null && scrapCarrier.IsCarrying;
+
+        return (hasTarget || isCarrying) && activeHoldInteratable == null;
     }
-
 
     private void PerformInteraction()
     {
-        if(currentIInteractableObject != null)
+        if (currentIInteractableObject != null)
         {
             currentIInteractableObject.Interact(gameObject);
+            return;
         }
-        else
+
+        if (currentIHoldInteractable != null)
         {
             activeHoldInteratable = currentIHoldInteractable;
             activeHoldInteratable.StartInteract();
+            return;
+        }
+
+        if (scrapCarrier != null && scrapCarrier.IsCarrying)
+        {
+            scrapCarrier.TryDrop();
         }
     }
 

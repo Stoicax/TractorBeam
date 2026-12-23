@@ -204,6 +204,11 @@ public sealed class UpgradePresetGenerator : EditorWindow
         window.Show();
     }
 
+    private void OnEnable()
+    {
+        autoRegisterUpgrades = EditorPrefs.GetBool(RegistrationPreferenceKey, true);
+    }
+
     private void OnDisable()
     {
         DestroyDraft();
@@ -351,6 +356,9 @@ public sealed class UpgradePresetGenerator : EditorWindow
                 "Choose a preset, total levels and effect amounts. All assets and references are generated automatically. Existing levels are never overwritten.",
                 MessageType.Info);
 
+            DrawUpgradeRegistration();
+            EditorGUILayout.Space();
+
             int nextMode = GUILayout.Toolbar(mode, new[] { "Ready-made presets", "Any UpgradeEffect" });
             if (nextMode != mode)
             {
@@ -463,15 +471,15 @@ public sealed class UpgradePresetGenerator : EditorWindow
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
             {
                 if (GUILayout.Button("Generate / extend upgrade", GUILayout.Height(36)))
-                    RunPresets(new List<Preset> { plan }, false);
+                    RunPresets(new List<Preset> { plan }, false, GetAutomaticRegistrationTarget(), autoRegisterUpgrades);
                 if (GUILayout.Button("Preview existing assets (Console)"))
                     RunPresets(new List<Preset> { plan }, true);
                 if (mode == 0 && GUILayout.Button("Generate all missing ready-made presets"))
-                    RunPresets(presets, false);
+                    RunPresets(presets, false, GetAutomaticRegistrationTarget(), autoRegisterUpgrades);
             }
 
             EditorGUILayout.HelpBox(
-                "Next: assign the generated UpgradeData to your UpgradeUI list. A new effect class must already implement its gameplay logic; this window generates content, not runtime behavior.",
+                "When automatic registration is enabled, the generated UpgradeData is added to the selected UpgradeUI. Save the scene to retain the references. A new effect class must already implement its gameplay logic.",
                 MessageType.None);
         }
         finally
@@ -641,10 +649,10 @@ public sealed class UpgradePresetGenerator : EditorWindow
                     (p.Id.StartsWith(key + "_", StringComparison.Ordinal) || p.Id == "unlock_" + key)).ToList();
                 if (presets.Count == 0)
                     throw new InvalidOperationException("No ready-made upgrades for this tool. Use Any UpgradeEffect.");
-                RunPresets(presets, false);
+                RunPresets(presets, false, GetAutomaticRegistrationTarget(), autoRegisterUpgrades);
             });
 
-        EditorGUILayout.HelpBox("Existing ToolData is matched by ToolType, not filename. An existing asset is kept unchanged. Runtime starting tools, upgrades and scene references still need assigning.", MessageType.None);
+        EditorGUILayout.HelpBox("Existing ToolData is matched by ToolType, not filename. An existing asset is kept unchanged. Runtime starting tools still need assigning. Generated upgrades use the registration settings in the Upgrades tab.", MessageType.None);
     }
 
     private void ResetToolValues(string typeName)
@@ -1999,10 +2007,18 @@ public sealed class UpgradePresetGenerator : EditorWindow
 
     private static void Run(string group, bool preview)
     {
-        RunPresets(BuildPresets().Where(p => group == null || p.Group == group).ToList(), preview);
+        var window = Resources.FindObjectsOfTypeAll<UpgradePresetGenerator>().FirstOrDefault();
+        // Menu shortcuts respect the open window's setting. If the window is
+        // closed, auto-register only when a single scene target exists.
+        bool automatic = !preview && (window != null ? window.autoRegisterUpgrades :
+            EditorPrefs.GetBool(RegistrationPreferenceKey, true));
+        var target = automatic
+            ? (window != null ? window.GetAutomaticRegistrationTarget() : FindUniqueSceneUpgradeUI())
+            : null;
+        RunPresets(BuildPresets().Where(p => group == null || p.Group == group).ToList(), preview, target, automatic);
     }
 
-    private static void RunPresets(List<Preset> presets, bool preview)
+    private static void RunPresets(List<Preset> presets, bool preview, UpgradeUI target = null, bool autoRegister = false)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
         {
@@ -2024,6 +2040,7 @@ public sealed class UpgradePresetGenerator : EditorWindow
         var catalog = new AssetCatalog();
         int created = 0, extended = 0, unchanged = 0, errors = 0;
         var changed = new List<Object>();
+        var ready = new List<UpgradeData>();
 
         foreach (var preset in presets)
         {
@@ -2036,6 +2053,8 @@ public sealed class UpgradePresetGenerator : EditorWindow
                 if (existing != null && oldCount >= preset.Levels.Length)
                 {
                     unchanged++;
+                    if (!preview)
+                        ready.Add(existing);
                     Debug.Log($"[Upgrade Presets] Kept {existing.name}: {oldCount} existing levels.", existing);
                     continue;
                 }
@@ -2087,6 +2106,7 @@ public sealed class UpgradePresetGenerator : EditorWindow
                     extended++;
                 }
                 changed.Add(result);
+                ready.Add(result);
                 Debug.Log($"[Upgrade Presets] {preset.Name}: {oldCount} → {preset.Levels.Length} levels.", result);
             }
             catch (Exception exception)
@@ -2108,10 +2128,208 @@ public sealed class UpgradePresetGenerator : EditorWindow
         if (changed.Count > 0)
             Selection.objects = changed.ToArray();
 
+        string registrationSummary = "Automatic registration is disabled. Assign upgrades manually or use the synchronization buttons.";
+        if (autoRegister && ready.Count > 0)
+        {
+            if (!IsSceneUpgradeUI(target))
+            {
+                registrationSummary = "No unique UpgradeUI target; assets were generated but not registered. Select a target in the Upgrades tab.";
+                Debug.LogWarning("[Upgrade Presets] " + registrationSummary);
+            }
+            else
+            {
+                try
+                {
+                    registrationSummary = RegisterAvailableUpgrades(target, ready) + " Save the scene.";
+                }
+                catch (Exception ex)
+                {
+                    registrationSummary = "Assets kept; UpgradeUI registration failed: " + ex.Message;
+                    Debug.LogError("[Upgrade Presets] " + registrationSummary);
+                }
+            }
+        }
+        else if (autoRegister)
+            registrationSummary = "No successful upgrades to register.";
+
         string summary = $"Created: {created}\nExtended: {extended}\nUnchanged: {unchanged}\nErrors: {errors}";
         Debug.Log("[Upgrade Presets]\n" + summary);
-        EditorUtility.DisplayDialog("Upgrade Presets", summary +
-            "\n\nSee Console for details. Add newly created upgrades to the appropriate UpgradeUI lists.", "OK");
+        EditorUtility.DisplayDialog("Upgrade Presets", summary + "\n\n" + registrationSummary +
+            "\n\nSee Console for details.", "OK");
+    }
+
+    // ================================================================
+    // Register UpgradeData in an explicit UpgradeUI scene instance.
+    // This is editor-only content assignment, not a gameplay purchase.
+    // ================================================================
+
+    [SerializeField] private UpgradeUI registrationUI;
+    [SerializeField] private bool autoRegisterUpgrades = true;
+    private static string RegistrationPreferenceKey => "UpgradePresetGenerator.AutoRegister." + Application.dataPath;
+
+    private static bool IsSceneUpgradeUI(UpgradeUI ui)
+    {
+        return ui != null && !EditorUtility.IsPersistent(ui) &&
+            ui.gameObject.scene.IsValid() && ui.gameObject.scene.isLoaded &&
+            !UnityEditor.SceneManagement.EditorSceneManager.IsPreviewScene(ui.gameObject.scene) &&
+            UnityEditor.SceneManagement.PrefabStageUtility.GetPrefabStage(ui.gameObject) == null &&
+            (ui.hideFlags & HideFlags.HideAndDontSave) == 0 &&
+            (ui.gameObject.hideFlags & HideFlags.HideAndDontSave) == 0;
+    }
+
+    private static UpgradeUI FindUniqueSceneUpgradeUI()
+    {
+        // Include inactive menus. Refuse to guess when several menus exist.
+        var targets = Resources.FindObjectsOfTypeAll<UpgradeUI>().Where(IsSceneUpgradeUI)
+            .Distinct().ToList();
+        return targets.Count == 1 ? targets[0] : null;
+    }
+
+    private UpgradeUI GetAutomaticRegistrationTarget()
+    {
+        if (!autoRegisterUpgrades)
+            return null;
+        if (registrationUI == null)
+            registrationUI = FindUniqueSceneUpgradeUI();
+        return IsSceneUpgradeUI(registrationUI) ? registrationUI : null;
+    }
+
+    private void DrawUpgradeRegistration()
+    {
+        EditorGUILayout.Space();
+        using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+        {
+            EditorGUILayout.LabelField("Available upgrades (UpgradeUI)", EditorStyles.boldLabel);
+            using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
+            {
+                bool automatic = EditorGUILayout.ToggleLeft("Automatically register generated upgrades", autoRegisterUpgrades);
+                if (automatic != autoRegisterUpgrades)
+                {
+                    autoRegisterUpgrades = automatic;
+                    EditorPrefs.SetBool(RegistrationPreferenceKey, automatic);
+                }
+                if (autoRegisterUpgrades && registrationUI == null)
+                    registrationUI = FindUniqueSceneUpgradeUI();
+                registrationUI = (UpgradeUI)EditorGUILayout.ObjectField("Target UpgradeUI", registrationUI, typeof(UpgradeUI), true);
+                if (GUILayout.Button("Find unique UpgradeUI in open scenes"))
+                {
+                    registrationUI = FindUniqueSceneUpgradeUI();
+                    if (registrationUI == null)
+                        Debug.LogWarning("[Upgrade Presets] No unique scene UpgradeUI found. Drag the intended scene component into Target UpgradeUI.");
+                }
+                bool validTarget = IsSceneUpgradeUI(registrationUI);
+                if (!validTarget)
+                    EditorGUILayout.HelpBox("Assign the UpgradeUI component from a loaded scene. If exactly one exists, it is detected automatically. Prefab assets are not modified.", MessageType.Warning);
+                using (new EditorGUI.DisabledScope(!validTarget))
+                {
+                    if (GUILayout.Button("Add all existing upgrades (no duplicates)"))
+                        RunContentAction(() => RegisterAvailableUpgrades(registrationUI,
+                            LoadUpgradesFromContentFolder()));
+                    if (GUILayout.Button("Add selected UpgradeData assets"))
+                        RunContentAction(() => RegisterAvailableUpgrades(registrationUI,
+                            Selection.objects.OfType<UpgradeData>()));
+                }
+            }
+            EditorGUILayout.HelpBox("Preserves existing upgrade order, removes repeated references and empty slots, and appends missing upgrades. Different assets with conflicting IDs are reported, not overwritten. Changes support Undo; save the scene to keep them.", MessageType.None);
+        }
+    }
+
+    private static List<UpgradeData> LoadUpgradesFromContentFolder()
+    {
+        return AssetDatabase.FindAssets("t:UpgradeData", new[] { ResolveUpgradeRoot() })
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .Distinct()
+            .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
+            .Select(path => AssetDatabase.LoadAssetAtPath<UpgradeData>(path))
+            .Where(item => item != null)
+            .ToList();
+    }
+
+    private static string ReadRegistrationId(UpgradeData upgrade)
+    {
+        using (var serialized = new SerializedObject(upgrade))
+        {
+            var id = serialized.FindProperty("id");
+            return id != null && id.propertyType == SerializedPropertyType.String ? (id.stringValue ?? "").Trim() : "";
+        }
+    }
+
+    private static string RegisterAvailableUpgrades(UpgradeUI target, IEnumerable<UpgradeData> candidates)
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode || !IsSceneUpgradeUI(target))
+            throw new InvalidOperationException("Select an UpgradeUI instance in a loaded scene and exit Play Mode before registering upgrades.");
+        using (var serialized = new SerializedObject(target))
+        {
+            var list = Required(serialized, "availableUpgrades");
+            if (!list.isArray)
+                throw new InvalidOperationException("UpgradeUI.availableUpgrades must be a serialized list of UpgradeData.");
+
+            var final = new List<UpgradeData>();
+            var seen = new HashSet<UpgradeData>();
+            var ids = new Dictionary<string, UpgradeData>(StringComparer.OrdinalIgnoreCase);
+            int removed = 0, added = 0, conflicts = 0;
+
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                var entry = list.GetArrayElementAtIndex(i);
+                if (entry.propertyType != SerializedPropertyType.ObjectReference)
+                    throw new InvalidOperationException("UpgradeUI.availableUpgrades must contain asset references.");
+                var upgrade = entry.objectReferenceValue as UpgradeData;
+                if (upgrade == null || !seen.Add(upgrade))
+                {
+                    removed++;
+                    continue;
+                }
+                // Preserve distinct existing references even if IDs collide.
+                final.Add(upgrade);
+                string id = ReadRegistrationId(upgrade);
+                if (!string.IsNullOrEmpty(id))
+                {
+                    if (ids.TryGetValue(id, out var previous) && previous != upgrade)
+                    {
+                        conflicts++;
+                        Debug.LogWarning("[Upgrade Presets] Existing UpgradeUI entries share ID '" + id + "': " + previous.name + " and " + upgrade.name + ". Both were kept for manual review.", target);
+                    }
+                    else
+                        ids[id] = upgrade;
+                }
+            }
+
+            foreach (var upgrade in candidates.Where(item => item != null).Distinct())
+            {
+                if (!EditorUtility.IsPersistent(upgrade) || seen.Contains(upgrade))
+                    continue;
+                string id = ReadRegistrationId(upgrade);
+                if (!string.IsNullOrEmpty(id) && ids.TryGetValue(id, out var previous) && previous != upgrade)
+                {
+                    conflicts++;
+                    Debug.LogWarning("[Upgrade Presets] Skipped " + upgrade.name + ": ID '" + id + "' already belongs to " + previous.name + ".", target);
+                    continue;
+                }
+                seen.Add(upgrade);
+                final.Add(upgrade);
+                if (!string.IsNullOrEmpty(id))
+                    ids[id] = upgrade;
+                added++;
+            }
+
+            if (added > 0 || removed > 0)
+            {
+                Undo.RecordObject(target, "Register available upgrades");
+                list.arraySize = final.Count;
+                for (int i = 0; i < final.Count; i++)
+                    list.GetArrayElementAtIndex(i).objectReferenceValue = final[i];
+                serialized.ApplyModifiedProperties();
+                if (PrefabUtility.IsPartOfPrefabInstance(target))
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(target);
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(target.gameObject.scene);
+            }
+
+            string summary = "UpgradeUI: added " + added + ", removed duplicate/empty references " + removed +
+                ", ID conflicts " + conflicts + ", total " + final.Count + ".";
+            Debug.Log("[Upgrade Presets] " + summary, target);
+            return summary;
+        }
     }
 
     // ================================================================

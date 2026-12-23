@@ -27,6 +27,7 @@ public class NavigationManager : MonoBehaviour
 
     [Header("Starting Progression")]
     [SerializeField, Min(0)] private int startingCompatibleScrapCount = 3;
+    [SerializeField] private ToolUnlockManager toolUnlockManager;
 
     [Header("Merchant Generation")]
     [SerializeField] private List<ShopProductData> shopCatalog = new();
@@ -139,7 +140,21 @@ public class NavigationManager : MonoBehaviour
         if (maxSalvageLifetimeDays < minSalvageLifetimeDays)
             maxSalvageLifetimeDays = minSalvageLifetimeDays;
     }
+    private bool IsProfileUnlocked(SalvageProfile profile)
+    {
+        if (toolUnlockManager != null &&
+     toolUnlockManager.IsUnlocked(ToolType.Wrench))
+        {
+            return true;
+        }
 
+        if (toolUnlockManager.IsUnlocked(ToolType.Wrench))
+        {
+            return true;
+        }
+
+        return profile == startingSalvageProfile;
+    }
     public int GetIndex(LocationData data)
     {
         if (data == null)
@@ -442,7 +457,7 @@ public class NavigationManager : MonoBehaviour
 
         foreach (var profile in salvageProfiles)
         {
-            if (!IsValidSalvageProfile(profile))
+            if (!IsValidSalvageProfile(profile) || !IsProfileUnlocked(profile))
                 continue;
            
 

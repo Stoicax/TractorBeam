@@ -185,6 +185,8 @@ public class UpgradeManager : MonoBehaviour
         if (next == null)
             return false;
 
+
+
         if (!HasRequiredCredits(next) ||
             !HasRequiredMaterials(next) ||
             !HasRequiredPrerequisites(next) ||

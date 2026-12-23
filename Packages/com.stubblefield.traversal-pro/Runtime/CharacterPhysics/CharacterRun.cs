@@ -30,6 +30,10 @@ namespace TraversalPro
         Vector3? localMoveInput;
         const float sprintSpeedPercentThreshold = .5f;
         
+
+
+
+
         /// <summary>
         /// Is the character currently sprinting? Assign a value to make the character start or stop sprinting.
         /// </summary>
