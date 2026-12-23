@@ -15,8 +15,8 @@ public class InventorySlotUI : MonoBehaviour ,IBeginDragHandler,
     [SerializeField] private Image itemIconImage;
     [SerializeField] private TextMeshProUGUI amountText;
     [SerializeField] private GameObject activeHighlight;
+    [SerializeField] private ItemTooltipUI tooltipUI;
 
-  
 
     private InventoryUI ownerInventory;
     private InventoryDragController dragController;
@@ -28,6 +28,10 @@ public class InventorySlotUI : MonoBehaviour ,IBeginDragHandler,
 
     public InventorySlot Slot => slot;
 
+    private void Awake()
+    {
+        tooltipUI = FindAnyObjectByType<ItemTooltipUI>();
+    }
     public void Initialize(
       InventorySlot slot,
       InventoryUI ownerInventory,
@@ -171,11 +175,18 @@ public class InventorySlotUI : MonoBehaviour ,IBeginDragHandler,
     public void OnPointerEnter(PointerEventData eventData)
     {
         isHovered = true;
+        if (tooltipUI == null || slot == null|| dragController.IsDragging)
+            return;
+
+        tooltipUI.Show(slot.ItemData);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         isHovered = false;
+        if(tooltipUI !=null)
+        tooltipUI.Hide();
+      
     }
 
 

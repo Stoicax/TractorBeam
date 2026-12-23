@@ -7,6 +7,7 @@ public class PlayerMenuController : MonoBehaviour
     [SerializeField] private InventoryMenu inventoryMenu;
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private InventoryDragController dragController;
+    [SerializeField] private ItemTooltipUI tooltipUI;
 
     [SerializeField] private SellingUI sellingUI;
     [SerializeField] private PlayerWallet playerWallet;
@@ -54,6 +55,7 @@ public class PlayerMenuController : MonoBehaviour
 
         inventoryMenu.gameObject.SetActive(true);
         inventoryMenu.OpenPlayerInventory();
+       
         
 
         EnableMenu();
@@ -76,6 +78,7 @@ public class PlayerMenuController : MonoBehaviour
     {
        
         isMenuOpen = true;
+        inventoryMenu.SetHUDVisble(false);
         playerInput.SwitchCurrentActionMap("UI");
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = true;
@@ -109,6 +112,8 @@ public class PlayerMenuController : MonoBehaviour
         navigationUI.Unbind();
         navigationMenu.SetActive(false);
 
+        inventoryMenu.SetHUDVisble(true);
+        tooltipUI?.Hide();
         dragController.EndDrag();
         playerInput.SwitchCurrentActionMap("Player");
         Cursor.lockState = CursorLockMode.Locked;
@@ -204,6 +209,7 @@ public class PlayerMenuController : MonoBehaviour
 
         sellingUI.gameObject.SetActive(true);
         sellingUI.Bind(currentSellingStation,playerWallet);
+        tooltipUI?.Hide();
     }
 
 
@@ -225,5 +231,6 @@ public class PlayerMenuController : MonoBehaviour
 
         shopUI.gameObject.SetActive(true);
         shopUI.Bind(currentSellingStation, playerWallet,itemReceiver,inventoryMenu.PlayerInventory);
+        tooltipUI?.Hide();
     }
 }

@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.PlayerLoop;
 
 
 public class PlayerToolController : MonoBehaviour
@@ -7,6 +9,8 @@ public class PlayerToolController : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private LayerMask toolLayerMask;
     [SerializeField] private DismantleTool currentTool;
+    private IHighlightable highlightedTarget;
+   
 
     [SerializeField] private PlayerEquipment playerEquipment;
     [SerializeField] private Transform toolHolder;
@@ -26,6 +30,28 @@ public class PlayerToolController : MonoBehaviour
             Debug.LogError("Cam not assigned");
         }
     }
+
+   
+    private void RefreshHighlight()
+    {
+        var target = GetTarget<IHighlightable>();
+
+        if (target == highlightedTarget)
+            return;
+
+        if (highlightedTarget is MonoBehaviour previous && previous != null)
+        {
+            highlightedTarget.SetHighlighted(false);
+        }
+
+
+        highlightedTarget = target;
+        if (highlightedTarget != null)
+        {
+            highlightedTarget.SetHighlighted(true);
+        }
+    }
+
     private void OnEnable()
     {
         playerEquipment.OnActiveEquipmentChanged += RefreshCurrentTool;
@@ -38,14 +64,19 @@ public class PlayerToolController : MonoBehaviour
         ClearCurrentTool();
     }
 
-    private void Update() { 
-    
+    private void Update() {
 
-     if(isUsingTool && currentTool != null &&
+        RefreshHighlight();
+
+        if (isUsingTool && currentTool != null &&
     currentTool.ToolData != null && currentTool.ToolData.ToolUseMode == ToolUseMode.Continuous){
 
         TryUseCurrentTool();
-     }    
+     }
+
+      
+
+       
     }
 
 
@@ -84,7 +115,7 @@ public class PlayerToolController : MonoBehaviour
     {
         if (!ShouldInteract())
             return;
-        var target = GetTarget();
+        var target = GetTarget<ScrapItem>();
 
         if (target == null)
             return;
@@ -98,6 +129,8 @@ public class PlayerToolController : MonoBehaviour
         currentTool.TryUse(target);
 
     }
+
+  
 
     public void InteractInput(InputAction.CallbackContext context)
     {
@@ -142,9 +175,9 @@ public class PlayerToolController : MonoBehaviour
        
     }
 
+  
 
-   
-    private ScrapItem GetTarget()
+    private T GetTarget<T>() where T : class
     {
         RaycastHit hit;
 
@@ -152,14 +185,19 @@ public class PlayerToolController : MonoBehaviour
         if (Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out hit, currentTool.CurrentRange, toolLayerMask))
         {
 
-           
-            return hit.transform.gameObject.GetComponentInParent<ScrapItem>();
-            
-           
+
+            return hit.collider.GetComponentInParent<T>();
+
+
 
         }
 
         return null;
     }
 
+}
+
+public interface IHighlightable
+{
+    void SetHighlighted(bool highlighted);
 }

@@ -9,6 +9,11 @@ public class LocationData
     [SerializeField] private Vector2Int coordinates;
     [SerializeField] private LocationType locationType;
     [SerializeField] private readonly SalvageReserve salvageReserve;
+
+    private SalvageProfile salvageProfile;
+
+    public SalvageProfile Profile => salvageProfile;
+
     private int daysRemaining;
 
     public int DaysRemaining => daysRemaining;
@@ -23,7 +28,7 @@ public class LocationData
     public LocationType LocationType  => locationType; 
 
 
-    public LocationData(string locationName, Vector2Int coordinates, LocationType locationType)
+    public LocationData(string locationName, Vector2Int coordinates, LocationType locationType,SalvageProfile profile = null)
     {
         this.locationName = locationName;
         this.coordinates = coordinates;
@@ -32,6 +37,7 @@ public class LocationData
         if(locationType == LocationType.Salvage)
         {
             salvageReserve = new();
+            salvageProfile = profile;
         }
 
         if(locationType == LocationType.Merchant)

@@ -9,6 +9,8 @@ public class InventoryMenu : MonoBehaviour
     [SerializeField] private GameObject externalInventoryPanel;
     [SerializeField] private PlayerEquipment playerEquipment;
     [SerializeField] private InventoryUI equipmentInventoryUI;
+    [SerializeField] private GameObject HUD;
+
 
     public void OpenPlayerInventory()
     {
@@ -32,6 +34,8 @@ public class InventoryMenu : MonoBehaviour
         externalInventoryUI.BindInventory(null);
 
         externalInventoryPanel.SetActive(false);
+
+
     }
 
     public Inventory GetOtherInventory(Inventory sourceInventory)
@@ -54,7 +58,10 @@ public class InventoryMenu : MonoBehaviour
         return null;
     }
 
-
+    public void SetHUDVisble(bool visible)
+    {
+        HUD.SetActive(visible);
+    }
     public void SetExternalInventoryVisible(bool visible)
     {
         externalInventoryPanel.SetActive(visible);

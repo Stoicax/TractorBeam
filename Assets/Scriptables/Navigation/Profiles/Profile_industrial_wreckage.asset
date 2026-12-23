@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7da5aea6b3876d3429ff6530d01a0a2c, type: 3}
+  m_Name: Profile_industrial_wreckage
+  m_EditorClassIdentifier: Assembly-CSharp::SalvageProfile
+  profileName: Industrial Wreckage
+  description: Industrial wreckage. Machinery and heavy components.
+  icon: {fileID: -1994478078, guid: 6582f34ddd5f686408c019550cd94c9d, type: 3}
+  scrapCatalog:
+  - {fileID: 11400000, guid: 3d6f8068c3386ff43a2297b07effbe52, type: 2}
+  - {fileID: 11400000, guid: 39519a7ecf2e7e64d862009812e68229, type: 2}
+  - {fileID: 11400000, guid: 5d1fa7230a5f52a43ba1a51719ed8500, type: 2}
+  minScrapAmount: 10
+  maxScrapAmount: 15

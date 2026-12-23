@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f2e0c54dabd3a645b6bb2ea0c82fb7b, type: 3}
+  m_Name: UPG_unlock_wrench
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  id: unlock_wrench
+  upgradeName: Unlock Wrench
+  description: Unlocks and grants the wrench.
+  icon: {fileID: 0}
+  category: 0
+  levels:
+  - creditCost: 100
+    requirements: []
+    prerequisites: []
+    effects:
+    - {fileID: 11400000, guid: 53c2b0f416899264dacb22aa761a2717, type: 2}

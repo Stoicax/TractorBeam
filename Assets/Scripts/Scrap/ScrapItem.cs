@@ -2,7 +2,7 @@
 using System.Linq;
 using UnityEngine;
 
-public class ScrapItem: MonoBehaviour
+public class ScrapItem: MonoBehaviour, IHighlightable
 {
 
    [SerializeField] private ScrapItemData itemdata;
@@ -13,10 +13,8 @@ public class ScrapItem: MonoBehaviour
     [ShowInInspector, ReadOnly] private ScrapPlatform platform;
 
     [ShowInInspector,ReadOnly] private bool isDismantled;
-     public float DismantleProgress => itemdata != null
-    ? Mathf.InverseLerp(itemdata.DismantleHP, 0, currentHP)
-    : 0f;
-
+     public float DismantleProgress => itemdata != null? Mathf.InverseLerp(itemdata.DismantleHP, 0, currentHP): 0f;
+    private Outline outline;
 
     [SerializeField] private float materialSpawnImpulse = 2f;
     [SerializeField] private float materialSpawnRadius = 0.5f;
@@ -44,7 +42,23 @@ public class ScrapItem: MonoBehaviour
 
 
     }
+    private void Awake()
+    {
+        outline = GetComponentInParent<Outline>();
+    }
 
+    private void Update()
+    {
+        
+    }
+
+    public void SetHighlighted(bool highlighted)
+    {
+        if (outline == null)
+            return;
+
+        outline.enabled = highlighted;
+    }
     public void TakeDismantelDmg(int amount, ToolType tool)
     {
         if (isDismantled)

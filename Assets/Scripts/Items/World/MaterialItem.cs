@@ -1,11 +1,11 @@
 
 using UnityEngine;
 
-public class MaterialItem : MonoBehaviour,IInteractable
+public class MaterialItem : MonoBehaviour,IInteractable,IHighlightable
 {
     private MaterialsItemData itemData;
     [SerializeField]private int amount;
-
+    private Outline outline;
     public void Initialize(MaterialsItemData data, int amount)
     {
         
@@ -38,4 +38,22 @@ public class MaterialItem : MonoBehaviour,IInteractable
             Destroy(gameObject);
         }
     }
+    private void Awake()
+    {
+        outline = GetComponentInParent<Outline>();
+    }
+
+    private void Update()
+    {
+
+    }
+
+    public void SetHighlighted(bool highlighted)
+    {
+        if (outline == null)
+            return;
+
+        outline.enabled = highlighted;
+    }
+
 }

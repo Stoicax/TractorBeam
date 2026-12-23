@@ -55,7 +55,12 @@ public class LocationSlotUI : MonoBehaviour
                 locationIcon.enabled = true;
                 break;
             case LocationType.Salvage:
-                locationIcon.sprite = salvageIcon;
+
+                locationIcon.sprite = location.Profile != null &&
+                                      location.Profile.Icon != null
+                    ? location.Profile.Icon
+                    : salvageIcon;
+
                 locationIcon.enabled = true;
                 break;
             default:

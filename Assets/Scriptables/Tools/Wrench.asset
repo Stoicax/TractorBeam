@@ -17,9 +17,9 @@ MonoBehaviour:
   id: 
   prefab: {fileID: 469011227959976750, guid: a0c68d9958278a044affea23ad794c57, type: 3}
   maxStack: 1
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  icon: {fileID: 21300000, guid: 511631c7a28707b48a1b5b9daa425951, type: 3}
   toolUseMode: 0
-  toolType: 2
+  toolType: 3
   damage: 5
   useInterval: 2
   range: 5

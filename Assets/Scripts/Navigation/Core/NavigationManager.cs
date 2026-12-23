@@ -15,12 +15,11 @@ public class NavigationManager : MonoBehaviour
     [SerializeField] private List<LocationData> mapPoint = new();
 
     [Header("Salvage Generation")]
-    [SerializeField] private List<ScrapItemData> salvageCatalog = new();
+    [SerializeField] private List<SalvageProfile> salvageProfiles = new();
     [SerializeField] private int initialSalvageCount = 5;
     [SerializeField, Min(1)] private int maxSalvageLocations = 5;
-    [SerializeField, Min(1)] private int minScrapAmount = 10;
-    [SerializeField, Min(1)] private int maxScrapAmount = 25;
     [SerializeField, Min(1f)] private float salvageSpawnInterval = 30f;
+    [SerializeField] private SalvageProfile startingSalvageProfile;
 
     [Header("Salvage Lifetime")]
     [SerializeField, Min(1)] private int minSalvageLifetimeDays = 3;
@@ -37,12 +36,18 @@ public class NavigationManager : MonoBehaviour
 
     [Header("Travel")]
     [SerializeField, Min(0.1f)] private float travelDuration = 15f;
-
+    public float TravelProgress => Mathf.Clamp01(1f - remainingTravelTime / travelDuration);
     [Header("Fuel")]
     [SerializeField] private ShipFuel shipFuel;
 
     [Header("Galactic Clock")]
     [SerializeField] private GalacticClock galacticClock;
+
+    [SerializeField]
+    private ToolType startingToolType = ToolType.Wrench;
+
+   
+
 
     #endregion
 
@@ -266,7 +271,7 @@ public class NavigationManager : MonoBehaviour
             CompleteTravel();
         }
     }
-    public bool SetLocation(Vector2Int coordinates, string locationName, LocationType locationType)
+    public bool SetLocation(Vector2Int coordinates, string locationName, LocationType locationType,SalvageProfile profile = null)
     {
         
 
@@ -277,11 +282,24 @@ public class NavigationManager : MonoBehaviour
 
         int index = coordinates.y * width + coordinates.x;
 
-        mapPoint[index] = new(locationName, coordinates, locationType);
+        if (locationType == LocationType.Salvage)
+        {
+            if (profile == null)
+                profile = GetRandomSalvageProfile();
+
+            if (!IsValidSalvageProfile(profile))
+                return false;
+
+            locationName = profile.ProfileName;
+        }
+
+        mapPoint[index] = new(locationName, coordinates, locationType,profile);
 
         if (mapPoint[index].LocationType== LocationType.Salvage)
         {
-            PopulateSalvageReserve(mapPoint[index].Reserve);
+           
+
+            PopulateSalvageReserve(mapPoint[index].Reserve,profile);
             int random = UnityEngine.Random.Range(minSalvageLifetimeDays, maxSalvageLifetimeDays + 1);
             mapPoint[index].SetLifetime(random);
         }
@@ -341,14 +359,14 @@ public class NavigationManager : MonoBehaviour
             
     }
 
-    public bool GenerateLocation(string locationName, LocationType locationType)
+    public bool GenerateLocation(string locationName, LocationType locationType,SalvageProfile profile = null)
     {
         var empty = GetRandomEmptyLocation();
 
         if (empty == null)
             return false;
 
-       return SetLocation(empty.Coordinates,locationName,locationType);
+       return SetLocation(empty.Coordinates,locationName,locationType,profile);
     }
 
     public void GenerateInitialLocations()
@@ -362,7 +380,9 @@ public class NavigationManager : MonoBehaviour
 
         for (int i = 0; i < initialSalvageCount; i++)
         {
-            if (!TryGenerateSalvageLocation())
+            var profile = i == 0 ? startingSalvageProfile : null;
+
+            if (!TryGenerateSalvageLocation(profile))
                 return;
         }
       
@@ -370,32 +390,39 @@ public class NavigationManager : MonoBehaviour
     }
 
 
-    private void PopulateSalvageReserve(SalvageReserve reserve)
+    private void PopulateSalvageReserve( SalvageReserve reserve, SalvageProfile profile)
     {
-        if (reserve == null || salvageCatalog.Count <=0|| maxScrapAmount <minScrapAmount)
+        if (reserve == null ||!IsValidSalvageProfile(profile))
             return;
 
-      
-        List<ScrapItemData> compatibleScrap = new();
 
-        foreach (var item in salvageCatalog)
+        List<ScrapItemData> profileScrap = new();
+        List<ScrapItemData> compatibleScrapWithInitialTool = new();
+
+
+
+        foreach (var scrap in profile.ScrapCatalog)
         {
-            if (item == null)
+            if (scrap == null)
                 continue;
 
-            if (item.ToolsAllowed.Contains(ToolType.Wrench))
+            profileScrap.Add(scrap);
+
+            if (scrap.ToolsAllowed.Contains(startingToolType))
             {
-                compatibleScrap.Add(item);
+                compatibleScrapWithInitialTool.Add(scrap);
             }
 
         }
-        int totalScrap = UnityEngine.Random.Range(minScrapAmount, maxScrapAmount + 1);
+
+
+        int totalScrap = UnityEngine.Random.Range(profile.MinScrapAmount,profile.MaxScrapAmount + 1);
         int guaranteed = Mathf.Min(totalScrap,startingCompatibleScrapRemaining);
         
 
         for (int i = 0; i < totalScrap; i++)
         {
-            var catalog = i < guaranteed && compatibleScrap.Count > 0 ? compatibleScrap : salvageCatalog;
+            var catalog = i < guaranteed && compatibleScrapWithInitialTool.Count > 0 ? compatibleScrapWithInitialTool : profileScrap;
 
             int randomIndex = UnityEngine.Random.Range(0, catalog.Count);
 
@@ -409,6 +436,45 @@ public class NavigationManager : MonoBehaviour
 
     }
 
+    private SalvageProfile GetRandomSalvageProfile()
+    {
+        List<SalvageProfile> tempProfiles = new();
+
+        foreach (var profile in salvageProfiles)
+        {
+            if (!IsValidSalvageProfile(profile))
+                continue;
+           
+
+            tempProfiles.Add(profile);
+        }
+
+        if(tempProfiles.Count == 0)
+        {
+            return null;
+
+        }
+        
+            int random = UnityEngine.Random.Range(0, tempProfiles.Count);
+
+           return tempProfiles[random];
+        
+
+    }
+    private bool IsValidSalvageProfile(SalvageProfile profile)
+    {
+        if (profile == null || profile.ScrapCatalog.Count == 0 || profile.MinScrapAmount < 1 || profile.MaxScrapAmount < profile.MinScrapAmount)
+            return false;
+
+
+        foreach (var scrapItem in profile.ScrapCatalog)
+        {
+            if (scrapItem != null)
+                return true;
+        }
+
+        return false;
+    }
 
     public bool TryExtractScrap( out ScrapItemData scrap,out SalvageReserve sourceReserve)
     {
@@ -425,7 +491,7 @@ public class NavigationManager : MonoBehaviour
 
         if (startingCompatibleScrapRemaining > 0)
         {
-            extracted = reserve.TryExtractScrap(out scrap, ToolType.Wrench);
+            extracted = reserve.TryExtractScrap(out scrap, startingToolType);
         }
 
         if (!extracted)
@@ -477,7 +543,7 @@ public class NavigationManager : MonoBehaviour
         return total;
     }
 
-    public bool TryGenerateSalvageLocation()
+    public bool TryGenerateSalvageLocation(SalvageProfile profile = null)
     {
         var total = GetLocationCount(LocationType.Salvage);
 
@@ -486,7 +552,7 @@ public class NavigationManager : MonoBehaviour
             return false;
         }
 
-        return GenerateLocation("Salvage", LocationType.Salvage);
+        return GenerateLocation("Salvage", LocationType.Salvage,profile);
 
     }
 
@@ -514,7 +580,7 @@ public class NavigationManager : MonoBehaviour
         if (startingCompatibleScrapRemaining <= 0 || scrap == null)
             return;
 
-        if (scrap.ToolsAllowed.Contains(ToolType.Wrench))
+        if (scrap.ToolsAllowed.Contains(startingToolType))
         {
             startingCompatibleScrapRemaining--;
         }

@@ -18,19 +18,50 @@ public class TractorBeam : MonoBehaviour
 
   
     private bool isPaused;
-    public bool IsExtracting => !isPaused && CanExtract();
+    public bool IsExtracting => CanExtract();
     public float CurrentSpeedMultiplier =>extractionSpeedMultiplier *
         (extractionStatsManager != null ? extractionStatsManager.SpeedMultiplier : 1f);
 
     public int CurrentItemsPerExtraction =>itemsPerExtraction +
         (extractionStatsManager != null ? extractionStatsManager.BonusItemsPerExtraction : 0);
 
+    public float ExtractionProgress =>
+    Mathf.Clamp01(1f - remainingExtractionTime / extractionDuration);
+
     private void Awake()
     {
         
         remainingExtractionTime = extractionDuration;
     }
+    public TractorBeamStatus GetStatus()
+    {
 
+        if (platform == null || extractionStatsManager == null || navigationManager == null||CurrentItemsPerExtraction <=0)
+            return TractorBeamStatus.Offline;
+
+
+        if (navigationManager.IsTravelling)
+            return TractorBeamStatus.Travelling;
+
+        if (isPaused)
+            return TractorBeamStatus.Paused;
+
+        var pos = navigationManager.GetLocation(navigationManager.CurrentPosition);
+
+        if (pos == null || pos.LocationType != LocationType.Salvage)
+            return TractorBeamStatus.NoSalvage;
+
+        if (pos.Reserve == null || pos.Reserve.IsDepleted)
+            return TractorBeamStatus.SalvageDepleted;
+
+        if (!platform.HasAvailableSpace())
+            return TractorBeamStatus.PlatformFull;
+
+        return TractorBeamStatus.Extracting;
+    }
+    
+
+    
     public void StartBeam()
     {
        
@@ -101,13 +132,7 @@ public class TractorBeam : MonoBehaviour
 
     public bool CanExtract()
     {
-        if (platform == null ||navigationManager == null|| !platform.HasAvailableSpace() ||  CurrentItemsPerExtraction <=0)
-            return false;
-
-
-        //check del grid
-
-        return navigationManager.CanExtractScrap();
+        return GetStatus() == TractorBeamStatus.Extracting;
     }
 
     public void SetSpeedExtractionMultiplier(float multiplier)

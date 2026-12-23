@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7da5aea6b3876d3429ff6530d01a0a2c, type: 3}
+  m_Name: Profile_asteroid_field
+  m_EditorClassIdentifier: Assembly-CSharp::SalvageProfile
+  profileName: Asteroid Field
+  description: Asteroid field. Mineral-bearing rocks.
+  icon: {fileID: 0}
+  scrapCatalog:
+  - {fileID: 11400000, guid: 18bff1e183b7ea443a91a8de65ae5e43, type: 2}
+  - {fileID: 11400000, guid: 353d37ff36050ab4498cbe548e4615da, type: 2}
+  - {fileID: 11400000, guid: 8cf58cbd05f33e443be059fd2d0d31f4, type: 2}
+  minScrapAmount: 8
+  maxScrapAmount: 12

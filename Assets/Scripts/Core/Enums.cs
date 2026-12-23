@@ -9,7 +9,8 @@ public enum ToolType
 {
     Screwdriver,
     Drill,
-    Wrench
+    Wrench,
+    Hammer
 }
 
 public enum UpgradeCategory
@@ -27,6 +28,15 @@ public enum LocationType
     Empty,
     Merchant,
     Salvage
+}
 
-
+public enum TractorBeamStatus
+{
+    Extracting,
+    PlatformFull,
+    SalvageDepleted,
+    NoSalvage,
+    Travelling,
+    Paused,
+    Offline
 }
