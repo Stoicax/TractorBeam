@@ -48,4 +48,20 @@ public class PlayerScrapCarrier : MonoBehaviour
         return false;
     }
 
+    public bool TryStore(ScrapStorage storage)
+    {
+        if (!IsCarrying || storage == null)
+        {
+            return false;
+        }
+
+        if (storage.TryStoreScrap(carriedScrap))
+        {
+            carriedScrap = null;
+            return true;
+        }
+
+        return false;
+    }
+
 }

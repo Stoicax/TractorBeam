@@ -29,6 +29,13 @@ public class ScrapItem: MonoBehaviour, IHighlightable,IInteractable
     private bool wasKinematic;
     private readonly List<Collider> disabledCarryColliders = new();
 
+    private ScrapStorage storage;
+
+    public void SetStorage(ScrapStorage storage)
+    {
+        this.storage = storage;
+    }
+
     public void Initialize(ScrapItemData data, ScrapPlatform platform)
     {if(data == null )
         {
@@ -74,11 +81,7 @@ public class ScrapItem: MonoBehaviour, IHighlightable,IInteractable
         if (isDismantled || IsCarried || carryPoint == null)
             return false;
 
-        if(platform != null)
-        {
-            platform.RemoveItem(this);
-            platform = null;
-        }
+        ReleaseLocation();
 
         isCarried = true;
         carriedRigidbody = GetComponent<Rigidbody>();
@@ -198,8 +201,7 @@ public class ScrapItem: MonoBehaviour, IHighlightable,IInteractable
         
         isDismantled = true;
 
-        if(platform != null)
-        platform.RemoveItem(this);
+        ReleaseLocation();
 
 
         SpawnMaterials();
@@ -281,12 +283,27 @@ public class ScrapItem: MonoBehaviour, IHighlightable,IInteractable
 
         isDismantled = true;
 
-        platform.RemoveItem(this);
+        ReleaseLocation();
 
         Destroy(this.gameObject);
 
         return true;
 
+    }
+
+    private void ReleaseLocation()
+    {
+        if(platform != null)
+        {
+            platform.RemoveItem(this);
+            platform = null;
+        }
+
+        if(storage != null)
+        {
+            storage.RemoveScrap(this);
+            storage = null;
+        }
     }
 
 }
